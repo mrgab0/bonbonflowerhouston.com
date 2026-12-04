@@ -8,6 +8,10 @@ interface HeroImageCouponModalProps {
   onClose: () => void;
   imageUrl: string;
   title?: string;
+  badgeLabel?: string;
+  headline?: string;
+  subtitle?: string;
+  promoEndText?: string;
   locale?: string;
   couponCode?: string;
   discountPercent?: number;
@@ -18,6 +22,10 @@ export const HeroImageCouponModal: React.FC<HeroImageCouponModalProps> = ({
   onClose,
   imageUrl,
   title = "Pink & Sunshine Luxury Bouquet",
+  badgeLabel,
+  headline,
+  subtitle,
+  promoEndText,
   locale = "es",
   couponCode = "CODIGO15",
   discountPercent = 15,
@@ -132,7 +140,7 @@ export const HeroImageCouponModal: React.FC<HeroImageCouponModalProps> = ({
           <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
             <span className="inline-flex items-center gap-1 bg-[#1b4332]/90 backdrop-blur-md text-[#E6C98B] text-[9.5px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full border border-[#E6C98B]/30 shadow-md">
               <Sparkles className="w-3 h-3 text-[#E6C98B]" />
-              <span>{isSpanish ? "ALTA COSTURA FLORAL" : "HAUTE COUTURE FLORAL"}</span>
+              <span>{badgeLabel || (isSpanish ? "ALTA COSTURA FLORAL" : "HAUTE COUTURE FLORAL")}</span>
             </span>
             <span className="inline-flex items-center gap-1 bg-[#c71f37]/90 backdrop-blur-md text-white text-[9.5px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-md">
               <span>{discountPercent}% OFF</span>
@@ -153,13 +161,19 @@ export const HeroImageCouponModal: React.FC<HeroImageCouponModalProps> = ({
         <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
           <div className="text-center space-y-1">
             <h4 className="text-base sm:text-lg font-serif font-bold text-stone-900 dark:text-stone-100">
-              {isSpanish ? "¡Regala Momentos Inolvidables!" : "Flowers that make them feel loved ♡"}
+              {headline || (isSpanish ? "¡Regala Momentos Inolvidables!" : "Flowers that make them feel loved ♡")}
             </h4>
             <p className="text-xs text-stone-600 dark:text-stone-300 max-w-sm mx-auto leading-relaxed">
-              {isSpanish
-                ? `Aprovecha un ${discountPercent}% de descuento especial en arreglos de diseño exclusivo con entrega el mismo día en Houston.`
-                : `Enjoy a special ${discountPercent}% discount on exclusive designer arrangements with same-day delivery in Houston.`}
+              {subtitle ||
+                (isSpanish
+                  ? `Aprovecha un ${discountPercent}% de descuento especial en arreglos de diseño exclusivo con entrega el mismo día en Houston.`
+                  : `Enjoy a special ${discountPercent}% discount on exclusive designer arrangements with same-day delivery in Houston.`)}
             </p>
+            {promoEndText && (
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#b8335b] dark:text-pink-300 pt-0.5">
+                {promoEndText}
+              </p>
+            )}
           </div>
 
           {/* TARJETA DE CUPÓN INTERACTIVA CON TOOLTIP */}

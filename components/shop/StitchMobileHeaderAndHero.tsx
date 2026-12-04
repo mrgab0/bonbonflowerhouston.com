@@ -31,6 +31,47 @@ interface StitchMobileHeaderAndHeroProps {
   locale?: string;
 }
 
+const PROMO_END_TIMESTAMP = new Date("2026-12-23T23:59:59-06:00").getTime();
+
+const SEASONAL_PROMO_THEMES = [
+  {
+    id: "holiday",
+    imageUrl: "https://ik.imagekit.io/4ub2sqhjx/promos/holiday_dec2026_x7MQZ6t8EG.jpg",
+    badgeEs: "HOLIDAY SEASON",
+    badgeEn: "HOLIDAY SEASON",
+    titleEs: "Colección Holiday Couture • 15% OFF",
+    titleEn: "Holiday Couture Collection • 15% OFF",
+    headlineEs: "Regala Flores Esta Navidad ♡",
+    headlineEn: "Holiday Gifting Edition ♡",
+    subtitleEs: "Sorprende en estas fiestas con arreglos de alta costura y entrega el mismo día en Houston.",
+    subtitleEn: "Surprise your loved ones this holiday season with haute couture arrangements and same-day delivery in Houston.",
+  },
+  {
+    id: "winter",
+    imageUrl: "https://ik.imagekit.io/4ub2sqhjx/promos/winter_dec2026_HtnogA4As.jpg",
+    badgeEs: "WINTER COUTURE",
+    badgeEn: "WINTER COUTURE",
+    titleEs: "Colección Invierno de Lujo • 15% OFF",
+    titleEn: "Winter Luxury Collection • 15% OFF",
+    headlineEs: "Winter Luxury Collection ♡",
+    headlineEn: "Winter Luxury Collection ♡",
+    subtitleEs: "Diseño floral de temporada con rosas seleccionadas a mano. Usa tu 15% OFF hoy en Houston.",
+    subtitleEn: "Seasonal floral design with hand-selected roses. Enjoy 15% OFF today in Houston.",
+  },
+  {
+    id: "vip",
+    imageUrl: "https://ik.imagekit.io/4ub2sqhjx/promos/vip_dec2026_Y-G4cgdHO.jpg",
+    badgeEs: "BIENVENIDA VIP",
+    badgeEn: "VIP WELCOME GIFT",
+    titleEs: "Edición Boutique VIP • 15% OFF",
+    titleEn: "VIP Boutique Edition • 15% OFF",
+    headlineEs: "Un Detalle de Bienvenida Para Ti ♡",
+    headlineEn: "A Welcome Gift For You ♡",
+    subtitleEs: "Disfruta 15% de descuento en tu pedido hoy con entrega express en todo Houston.",
+    subtitleEn: "Enjoy 15% off your order today with express same-day delivery across Houston.",
+  },
+];
+
 export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps> = ({
   siteConfig,
   heroProducts = [],
@@ -39,14 +80,24 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
   const [isBioModalOpen, setIsBioModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCouponModalOpen, setIsCouponModalOpen] = useState(false);
+  const [themeIndex, setThemeIndex] = useState(0);
+  const [isPromoActive, setIsPromoActive] = useState(true);
 
-  // Auto-apertura del modal lightbox con cupón al entrar a la página
+  // Selección aleatoria de los 3 motivos + auto-apertura vigente hasta el 23 de diciembre 2026
   useEffect(() => {
+    const active = Date.now() <= PROMO_END_TIMESTAMP;
+    setIsPromoActive(active);
+    setThemeIndex(Math.floor(Math.random() * SEASONAL_PROMO_THEMES.length));
+
+    if (!active) return;
+
     const timer = setTimeout(() => {
       setIsCouponModalOpen(true);
     }, 800);
     return () => clearTimeout(timer);
   }, []);
+
+  const activeTheme = SEASONAL_PROMO_THEMES[themeIndex] || SEASONAL_PROMO_THEMES[0];
 
   const isSpanish = locale === "es";
   const phone = siteConfig?.contactPhone || "(346) 739-2730";
@@ -56,9 +107,6 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
 
   // Imagen fija 1:1 para el Hero en la página principal
   const heroPageFixedImage = "https://ik.imagekit.io/nzjtc1avv/1794592415782.jpg?updatedAt=1794592473835";
-
-  // Imagen para la ventana modal Lightbox con cupón (primera imagen panorámica)
-  const modalLightboxImage = "https://ik.imagekit.io/nzjtc1avv/1794587288957.jpg";
 
   // Producto destacado dinámico de Hero
   const fallbackProduct = {
@@ -405,16 +453,22 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
         />
       )}
 
-      {/* Modal Lightbox de Imagen de Temporada y Cupón Interactivo */}
-      <HeroImageCouponModal
-        isOpen={isCouponModalOpen}
-        onClose={() => setIsCouponModalOpen(false)}
-        imageUrl={modalLightboxImage}
-        title={featuredProductTitle}
-        locale={locale}
-        couponCode="CODIGO15"
-        discountPercent={15}
-      />
+      {/* Modal Lightbox de Imagen de Temporada y Cupón Interactivo (Vigente hasta el 23 de Dic) */}
+      {isPromoActive && (
+        <HeroImageCouponModal
+          isOpen={isCouponModalOpen}
+          onClose={() => setIsCouponModalOpen(false)}
+          imageUrl={activeTheme.imageUrl}
+          title={isSpanish ? activeTheme.titleEs : activeTheme.titleEn}
+          badgeLabel={isSpanish ? activeTheme.badgeEs : activeTheme.badgeEn}
+          headline={isSpanish ? activeTheme.headlineEs : activeTheme.headlineEn}
+          subtitle={isSpanish ? activeTheme.subtitleEs : activeTheme.subtitleEn}
+          promoEndText={isSpanish ? "Válido hasta el 23 de diciembre" : "Valid through December 23"}
+          locale={locale}
+          couponCode="CODIGO15"
+          discountPercent={15}
+        />
+      )}
     </div>
   );
 };
