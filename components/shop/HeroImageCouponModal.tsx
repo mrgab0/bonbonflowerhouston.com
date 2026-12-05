@@ -27,8 +27,8 @@ export const HeroImageCouponModal: React.FC<HeroImageCouponModalProps> = ({
   subtitle,
   promoEndText,
   locale = "es",
-  couponCode = "CODIGO15",
-  discountPercent = 15,
+  couponCode = "CODIGO3",
+  discountPercent = 3,
 }) => {
   const [copied, setCopied] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
@@ -245,7 +245,11 @@ export const HeroImageCouponModal: React.FC<HeroImageCouponModalProps> = ({
 
               {/* Subtexto explicativo */}
               <div className="mt-2 pt-2 border-t border-pink-200/60 dark:border-pink-900/30 flex items-center justify-between text-[10px] text-stone-500 dark:text-stone-400">
-                <span>{isSpanish ? "Aplica 15% OFF al pagar en Checkout" : "Applies 15% OFF at Checkout"}</span>
+                <span>
+                  {isSpanish
+                    ? `Aplica ${discountPercent}% OFF al pagar en Checkout`
+                    : `Applies ${discountPercent}% OFF at Checkout`}
+                </span>
                 <span className="text-[#933c4f] dark:text-pink-300 font-semibold group-hover:underline">
                   {copied
                     ? isSpanish

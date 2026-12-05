@@ -39,8 +39,8 @@ const SEASONAL_PROMO_THEMES = [
     imageUrl: "https://ik.imagekit.io/4ub2sqhjx/promos/holiday_dec2026_x7MQZ6t8EG.jpg",
     badgeEs: "HOLIDAY SEASON",
     badgeEn: "HOLIDAY SEASON",
-    titleEs: "Colección Holiday Couture • 15% OFF",
-    titleEn: "Holiday Couture Collection • 15% OFF",
+    titleEs: "Colección Holiday Couture • 3% OFF",
+    titleEn: "Holiday Couture Collection • 3% OFF",
     headlineEs: "Regala Flores Esta Navidad ♡",
     headlineEn: "Holiday Gifting Edition ♡",
     subtitleEs: "Sorprende en estas fiestas con arreglos de alta costura y entrega el mismo día en Houston.",
@@ -51,24 +51,24 @@ const SEASONAL_PROMO_THEMES = [
     imageUrl: "https://ik.imagekit.io/4ub2sqhjx/promos/winter_dec2026_HtnogA4As.jpg",
     badgeEs: "WINTER COUTURE",
     badgeEn: "WINTER COUTURE",
-    titleEs: "Colección Invierno de Lujo • 15% OFF",
-    titleEn: "Winter Luxury Collection • 15% OFF",
+    titleEs: "Colección Invierno de Lujo • 3% OFF",
+    titleEn: "Winter Luxury Collection • 3% OFF",
     headlineEs: "Winter Luxury Collection ♡",
     headlineEn: "Winter Luxury Collection ♡",
-    subtitleEs: "Diseño floral de temporada con rosas seleccionadas a mano. Usa tu 15% OFF hoy en Houston.",
-    subtitleEn: "Seasonal floral design with hand-selected roses. Enjoy 15% OFF today in Houston.",
+    subtitleEs: "Diseño floral de temporada con rosas seleccionadas a mano. Usa tu 3% OFF hoy en Houston.",
+    subtitleEn: "Seasonal floral design with hand-selected roses. Enjoy 3% OFF today in Houston.",
   },
   {
     id: "vip",
     imageUrl: "https://ik.imagekit.io/4ub2sqhjx/promos/vip_dec2026_Y-G4cgdHO.jpg",
     badgeEs: "BIENVENIDA VIP",
     badgeEn: "VIP WELCOME GIFT",
-    titleEs: "Edición Boutique VIP • 15% OFF",
-    titleEn: "VIP Boutique Edition • 15% OFF",
+    titleEs: "Edición Boutique VIP • 3% OFF",
+    titleEn: "VIP Boutique Edition • 3% OFF",
     headlineEs: "Un Detalle de Bienvenida Para Ti ♡",
     headlineEn: "A Welcome Gift For You ♡",
-    subtitleEs: "Disfruta 15% de descuento en tu pedido hoy con entrega express en todo Houston.",
-    subtitleEn: "Enjoy 15% off your order today with express same-day delivery across Houston.",
+    subtitleEs: "Disfruta 3% de descuento en tu pedido hoy con entrega express en todo Houston.",
+    subtitleEn: "Enjoy 3% off your order today with express same-day delivery across Houston.",
   },
 ];
 
@@ -128,8 +128,8 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
 
   const featuredProductTitle =
     isSpanish
-      ? "Pink & Sunshine Bouquet • Edición Especial 15% OFF"
-      : "Pink & Sunshine Bouquet • Special Edition 15% OFF";
+      ? "Pink & Sunshine Bouquet • Edición Especial 3% OFF"
+      : "Pink & Sunshine Bouquet • Special Edition 3% OFF";
 
   // 5 Categorías circulares con gradientes e imágenes permanentes optimizadas desde ImageKit
   const categories = [
@@ -357,7 +357,7 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
                 : "Same-day haute couture flower delivery in Houston, TX and metropolitan area. Luxury arrangements for unforgettable moments."}
             </p>
 
-            {/* Botones CTA y Cupón 15% OFF */}
+            {/* Botones CTA y Cupón 3% OFF */}
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href="#catalogo"
@@ -371,10 +371,10 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
                 type="button"
                 onClick={() => setIsCouponModalOpen(true)}
                 className="inline-flex items-center gap-1.5 bg-[#fff0f3] dark:bg-pink-950/40 hover:bg-[#ffe0e6] dark:hover:bg-pink-950/70 text-[#b8335b] dark:text-pink-300 text-[10px] sm:text-xs font-bold px-3 py-2 rounded-full border border-pink-200 dark:border-pink-800 shadow-xs transition-all hover:scale-102 active:scale-98 cursor-pointer"
-                title={isSpanish ? "Ver cupón de 15% de descuento" : "View 15% OFF coupon"}
+                title={isSpanish ? "Ver cupón de 3% de descuento" : "View 3% OFF coupon"}
               >
                 <span>🏷️</span>
-                <span>15% OFF</span>
+                <span>3% OFF</span>
               </button>
             </div>
           </div>
@@ -385,7 +385,7 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
               type="button"
               onClick={() => setIsCouponModalOpen(true)}
               className="block group w-full text-left cursor-pointer focus:outline-none"
-              title={isSpanish ? "Toca para ver en alta resolución y obtener cupón 15% OFF" : "Tap to view high-res & get 15% OFF coupon"}
+              title={isSpanish ? "Toca para ver en alta resolución y obtener cupón 3% OFF" : "Tap to view high-res & get 3% OFF coupon"}
             >
               <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-lg border border-[#f0e4db]/80 dark:border-gray-800 bg-[#fff5f5] dark:bg-stone-900 group-hover:scale-[1.02] transition-transform duration-300">
                 <img
@@ -398,7 +398,7 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
                   <div className="bg-black/75 backdrop-blur-md text-white text-[8.5px] sm:text-[10px] font-bold py-1 px-2 rounded-xl flex items-center justify-between border border-white/20 shadow-md">
                     <span className="flex items-center gap-1 text-[#ffccd5]">
                       <span>🎁</span>
-                      <span>15% OFF</span>
+                      <span>3% OFF</span>
                     </span>
                     <span className="text-[7.5px] sm:text-[8.5px] uppercase tracking-wider text-pink-200 underline">
                       {isSpanish ? "Ver cupón" : "Get code"}
@@ -465,8 +465,8 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
           subtitle={isSpanish ? activeTheme.subtitleEs : activeTheme.subtitleEn}
           promoEndText={isSpanish ? "Válido hasta el 23 de diciembre" : "Valid through December 23"}
           locale={locale}
-          couponCode="CODIGO15"
-          discountPercent={15}
+          couponCode="CODIGO3"
+          discountPercent={3}
         />
       )}
     </div>
