@@ -458,7 +458,7 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
         <HeroImageCouponModal
           isOpen={isCouponModalOpen}
           onClose={() => setIsCouponModalOpen(false)}
-          imageUrl={activeTheme.imageUrl}
+          imageUrl={heroPageFixedImage}
           title={isSpanish ? activeTheme.titleEs : activeTheme.titleEn}
           badgeLabel={isSpanish ? activeTheme.badgeEs : activeTheme.badgeEn}
           headline={isSpanish ? activeTheme.headlineEs : activeTheme.headlineEn}
