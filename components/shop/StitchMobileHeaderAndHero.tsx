@@ -465,7 +465,7 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
           subtitle={isSpanish ? activeTheme.subtitleEs : activeTheme.subtitleEn}
           promoEndText={isSpanish ? "Válido hasta el 23 de diciembre" : "Valid through December 23"}
           locale={locale}
-          couponCode="PAPANOEL"
+          couponCode="SANTA"
           discountPercent={7}
         />
       )}
