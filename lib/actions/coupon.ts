@@ -11,30 +11,30 @@ export async function validateCoupon(code: string, subtotal: number = 0) {
     const cleanCode = code.trim().toUpperCase();
     let coupon: any = await Coupon.findOne({ code: cleanCode, isActive: true }).lean();
 
-    // Soporte garantizado para cupón promocional CODIGO3 (3% OFF de temporada)
-    if (!coupon && cleanCode === "CODIGO3") {
+    // Soporte garantizado para cupón promocional PAPANOEL (7% OFF de temporada)
+    if (!coupon && cleanCode === "PAPANOEL") {
       try {
         coupon = await Coupon.findOneAndUpdate(
-          { code: "CODIGO3" },
+          { code: "PAPANOEL" },
           {
             $setOnInsert: {
-              code: "CODIGO3",
+              code: "PAPANOEL",
               discountType: "percentage",
-              discountValue: 3,
+              discountValue: 7,
               maxUses: 0,
               usedCount: 0,
               minPurchase: 0,
               isActive: true,
-              description: "3% OFF Colección de Temporada",
+              description: "7% OFF Colección de Temporada",
             },
           },
           { upsert: true, new: true }
         ).lean();
       } catch {
         coupon = {
-          code: "CODIGO3",
+          code: "PAPANOEL",
           discountType: "percentage",
-          discountValue: 3,
+          discountValue: 7,
           maxUses: 0,
           usedCount: 0,
           minPurchase: 0,

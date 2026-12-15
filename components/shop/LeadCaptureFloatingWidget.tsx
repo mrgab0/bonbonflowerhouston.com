@@ -95,7 +95,7 @@ export function LeadCaptureFloatingWidget() {
                 {isSpanish ? "Regalo de Bienvenida" : "Welcome Gift"}
               </span>
               <span className="block text-xs font-bold leading-tight">
-                {isSpanish ? "10% OFF en tu primer pedido" : "10% OFF your first order"}
+                {isSpanish ? "7% OFF en tu primer pedido" : "7% OFF your first order"}
               </span>
             </div>
             <button
@@ -239,7 +239,7 @@ export function LeadCaptureFloatingWidget() {
                 disabled={loading}
                 className="w-full py-3.5 bg-[#163422] hover:bg-[#1B2E22] text-white border border-[#C5A059] rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg transition-all"
               >
-                {loading ? (isSpanish ? "Generando Cupón..." : "Generating Coupon...") : (isSpanish ? "Obtener 10% de Regalo Ahora" : "Get 10% Gift Now")}
+                {loading ? (isSpanish ? "Generando Cupón..." : "Generating Coupon...") : (isSpanish ? "Obtener 7% de Regalo Ahora" : "Get 7% Gift Now")}
               </button>
             </form>
           )}

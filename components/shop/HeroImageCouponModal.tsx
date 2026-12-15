@@ -27,8 +27,8 @@ export const HeroImageCouponModal: React.FC<HeroImageCouponModalProps> = ({
   subtitle,
   promoEndText,
   locale = "es",
-  couponCode = "CODIGO3",
-  discountPercent = 3,
+  couponCode = "PAPANOEL",
+  discountPercent = 7,
 }) => {
   const [copied, setCopied] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
