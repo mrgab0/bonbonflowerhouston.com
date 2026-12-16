@@ -106,7 +106,7 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
   const prefix = isSpanish ? "/es" : "";
 
   // Imagen fija 1:1 para el Hero en la página principal
-  const heroPageFixedImage = "https://ik.imagekit.io/nzjtc1avv/aaaaw.png";
+  const heroPageFixedImage = "https://ik.imagekit.io/nzjtc1avv/nwwq%20(1).png";
 
   // Producto destacado dinámico de Hero
   const fallbackProduct = {
