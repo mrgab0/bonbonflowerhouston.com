@@ -11,35 +11,40 @@ export async function validateCoupon(code: string, subtotal: number = 0) {
     const cleanCode = code.trim().toUpperCase();
     let coupon: any = await Coupon.findOne({ code: cleanCode, isActive: true }).lean();
 
-    // Soporte garantizado para cupón promocional SANTA (7% OFF de temporada)
-    if (!coupon && cleanCode === "SANTA") {
-      try {
-        coupon = await Coupon.findOneAndUpdate(
-          { code: "SANTA" },
-          {
-            $setOnInsert: {
-              code: "SANTA",
-              discountType: "percentage",
-              discountValue: 7,
-              maxUses: 0,
-              usedCount: 0,
-              minPurchase: 0,
-              isActive: true,
-              description: "7% OFF Colección de Temporada",
+    // Soporte garantizado para cupón promocional SANTA (10% OFF de temporada)
+    if (cleanCode === "SANTA") {
+      if (coupon && coupon.discountValue === 7) {
+        await Coupon.updateOne({ _id: coupon._id }, { $set: { discountValue: 10, description: "10% OFF Colección de Temporada" } }).catch(() => {});
+        coupon.discountValue = 10;
+      } else if (!coupon) {
+        try {
+          coupon = await Coupon.findOneAndUpdate(
+            { code: "SANTA" },
+            {
+              $setOnInsert: {
+                code: "SANTA",
+                discountType: "percentage",
+                discountValue: 10,
+                maxUses: 0,
+                usedCount: 0,
+                minPurchase: 0,
+                isActive: true,
+                description: "10% OFF Colección de Temporada",
+              },
             },
-          },
-          { upsert: true, new: true }
-        ).lean();
-      } catch {
-        coupon = {
-          code: "SANTA",
-          discountType: "percentage",
-          discountValue: 7,
-          maxUses: 0,
-          usedCount: 0,
-          minPurchase: 0,
-          isActive: true,
-        };
+            { upsert: true, new: true }
+          ).lean();
+        } catch {
+          coupon = {
+            code: "SANTA",
+            discountType: "percentage",
+            discountValue: 10,
+            maxUses: 0,
+            usedCount: 0,
+            minPurchase: 0,
+            isActive: true,
+          };
+        }
       }
     }
 
