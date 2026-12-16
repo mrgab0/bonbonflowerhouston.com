@@ -2,10 +2,23 @@
 
 import dbConnect from "@/lib/db";
 import { SiteConfig, IDoorDashConfig } from "@/lib/models/SiteConfig";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import fs from "fs";
 import path from "path";
 import { DEFAULT_DOORDASH_CONFIG } from "@/lib/constants/doordash";
+
+const getCachedDoorDashConfig = unstable_cache(
+  async (): Promise<IDoorDashConfig> => {
+    await dbConnect();
+    const siteConfig: any = await SiteConfig.findOne({ key: "global" }).lean();
+    return {
+      ...DEFAULT_DOORDASH_CONFIG,
+      ...(siteConfig?.doordashConfig || {}),
+    };
+  },
+  ["global-doordash-config"],
+  { revalidate: 300, tags: ["site-doordash"] }
+);
 
 export async function getDoorDashConfigAction(): Promise<{
   success: boolean;
@@ -13,12 +26,7 @@ export async function getDoorDashConfigAction(): Promise<{
   error?: string;
 }> {
   try {
-    await dbConnect();
-    const siteConfig: any = await SiteConfig.findOne({ key: "global" }).lean();
-    const config: IDoorDashConfig = {
-      ...DEFAULT_DOORDASH_CONFIG,
-      ...(siteConfig?.doordashConfig || {}),
-    };
+    const config = await getCachedDoorDashConfig();
     return { success: true, config };
   } catch (error: any) {
     console.error("Error al obtener DoorDash config:", error);
@@ -63,6 +71,7 @@ export async function updateDoorDashConfigAction(
       { upsert: true }
     );
 
+    revalidateTag("site-doordash", "max");
     revalidatePath("/");
     revalidatePath("/admin/doordash");
 
@@ -113,6 +122,7 @@ export async function uploadDoorDashVerificationFileAction(
       { upsert: true }
     );
 
+    revalidateTag("site-doordash", "max");
     revalidatePath("/");
     revalidatePath("/admin/doordash");
 
@@ -154,6 +164,7 @@ export async function removeDoorDashVerificationFileAction(): Promise<{
       }
     );
 
+    revalidateTag("site-doordash", "max");
     revalidatePath("/");
     revalidatePath("/admin/doordash");
 

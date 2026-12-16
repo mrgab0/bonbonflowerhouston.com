@@ -2,8 +2,21 @@
 
 import dbConnect from "@/lib/db";
 import { SiteConfig, IThemeConfig } from "@/lib/models/SiteConfig";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { DEFAULT_THEME_CONFIG } from "@/lib/constants/theme";
+
+const getCachedThemeConfig = unstable_cache(
+  async (): Promise<IThemeConfig> => {
+    await dbConnect();
+    const config: any = await SiteConfig.findOne({ key: "global" }).lean();
+    return {
+      ...DEFAULT_THEME_CONFIG,
+      ...(config?.themeConfig || {}),
+    };
+  },
+  ["global-theme-config"],
+  { revalidate: 300, tags: ["site-theme"] }
+);
 
 export async function getThemeConfigAction(): Promise<{
   success: boolean;
@@ -11,12 +24,7 @@ export async function getThemeConfigAction(): Promise<{
   error?: string;
 }> {
   try {
-    await dbConnect();
-    const config: any = await SiteConfig.findOne({ key: "global" }).lean();
-    const theme = {
-      ...DEFAULT_THEME_CONFIG,
-      ...(config?.themeConfig || {}),
-    };
+    const theme = await getCachedThemeConfig();
     return { success: true, theme };
   } catch (error: any) {
     console.error("Error al obtener tema visual:", error);
@@ -46,6 +54,7 @@ export async function updateThemeConfigAction(theme: Partial<IThemeConfig>): Pro
       { upsert: true }
     );
 
+    revalidateTag("site-theme", "max");
     revalidatePath("/");
     revalidatePath("/admin/tema");
     revalidatePath("/productos");

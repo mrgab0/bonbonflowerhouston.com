@@ -4,18 +4,14 @@ import { CartProvider } from "@/components/shop/Cart/CartContext";
 import { NextIntlClientProvider } from 'next-intl';
 import enMessages from '@/messages/en.json';
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { InstallPrompt } from "@/components/pwa/InstallPrompt";
-import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 import Script from "next/script";
 import dynamic from "next/dynamic";
 import { getThemeConfigAction } from "@/lib/actions/theme";
 import { getDoorDashConfigAction } from "@/lib/actions/doordash";
+import { DeferredGlobalWidgets } from "@/components/layout/DeferredGlobalWidgets";
 
-const CookieConsent = dynamic(() => import("@/components/CookieConsent").then((m) => m.CookieConsent));
 const PedidoFlotante = dynamic(() => import("@/components/shop/PedidoFlotante").then((m) => m.PedidoFlotante));
 const ShoppingCartComponent = dynamic(() => import("@/components/shop/Cart/ShoppingCart").then((m) => m.ShoppingCartComponent));
-const ChatbotModal = dynamic(() => import("@/components/shop/Chatbot/ChatbotModal").then((m) => m.ChatbotModal));
-const LeadCaptureFloatingWidget = dynamic(() => import("@/components/shop/LeadCaptureFloatingWidget").then((m) => m.LeadCaptureFloatingWidget));
 
 import { Playfair_Display, Montserrat, Plus_Jakarta_Sans, Manrope, Great_Vibes } from "next/font/google";
 
@@ -223,12 +219,8 @@ export default async function RootLayout({
             <CartProvider>
               <PedidoFlotante />
               <ShoppingCartComponent />
-              <LeadCaptureFloatingWidget />
               {children}
-              <ChatbotModal />
-              <CookieConsent />
-              <AnalyticsTracker />
-              <InstallPrompt />
+              <DeferredGlobalWidgets />
             </CartProvider>
           </NextIntlClientProvider>
         </ThemeProvider>

@@ -18,12 +18,27 @@ import {
 } from "lucide-react";
 import { ThemeToggle } from "@/components/shop/ThemeToggle";
 import { LanguageSwitcher } from "@/components/shop/LanguageSwitcher";
-import { HeroImageCouponModal } from "@/components/shop/HeroImageCouponModal";
+
+const HeroImageCouponModal = dynamic(
+  () => import("@/components/shop/HeroImageCouponModal").then((m) => m.HeroImageCouponModal),
+  { ssr: false }
+);
 
 const CustomerBiometricModal = dynamic(
   () => import("@/components/auth/CustomerBiometricModal").then((m) => m.CustomerBiometricModal),
   { ssr: false }
 );
+
+/**
+ * Optimiza URLs de ImageKit sirviendo WebP/AVIF al tamaño adecuado sin alterar URLs externas.
+ */
+function optimizeImageKitUrl(url: string, width: number, quality: number = 80): string {
+  if (!url || !url.includes("ik.imagekit.io") || url.includes("tr=")) {
+    return url;
+  }
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}tr=w-${width},f-auto,q-${quality}`;
+}
 
 interface StitchMobileHeaderAndHeroProps {
   siteConfig?: any;
@@ -83,7 +98,7 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
   const [themeIndex, setThemeIndex] = useState(0);
   const [isPromoActive, setIsPromoActive] = useState(true);
 
-  // Selección aleatoria de los 3 motivos + auto-apertura vigente hasta el 23 de diciembre 2026
+  // Selección aleatoria de los 3 motivos + apertura diferida para proteger LCP móvil (4.5s o 1ra interacción)
   useEffect(() => {
     const active = Date.now() <= PROMO_END_TIMESTAMP;
     setIsPromoActive(active);
@@ -91,10 +106,23 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
 
     if (!active) return;
 
-    const timer = setTimeout(() => {
+    let opened = false;
+    const openOnce = () => {
+      if (opened) return;
+      opened = true;
       setIsCouponModalOpen(true);
-    }, 800);
-    return () => clearTimeout(timer);
+      cleanup();
+    };
+
+    const timer = setTimeout(openOnce, 4500);
+    const events: Array<keyof WindowEventMap> = ["scroll", "pointerdown", "keydown"];
+    const cleanup = () => {
+      clearTimeout(timer);
+      events.forEach((ev) => window.removeEventListener(ev, openOnce));
+    };
+
+    events.forEach((ev) => window.addEventListener(ev, openOnce, { passive: true, once: true }));
+    return cleanup;
   }, []);
 
   const activeTheme = SEASONAL_PROMO_THEMES[themeIndex] || SEASONAL_PROMO_THEMES[0];
@@ -389,7 +417,11 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
             >
               <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-lg border border-[#f0e4db]/80 dark:border-gray-800 bg-[#fff5f5] dark:bg-stone-900 group-hover:scale-[1.02] transition-transform duration-300">
                 <img
-                  src={featuredProductImage}
+                  src={optimizeImageKitUrl(featuredProductImage, 640, 82)}
+                  width={320}
+                  height={320}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   alt={featuredProductTitle}
                 />
@@ -427,7 +459,11 @@ export const StitchMobileHeaderAndHero: React.FC<StitchMobileHeaderAndHeroProps>
                 className={`w-14 h-14 sm:w-18 sm:h-18 rounded-full p-0.5 bg-gradient-to-tr ${cat.ringGradient} shadow-sm flex items-center justify-center`}
               >
                 <img
-                  src={cat.image}
+                  src={optimizeImageKitUrl(cat.image, 160, 80)}
+                  width={72}
+                  height={72}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full rounded-full object-cover"
                   alt={cat.name}
                 />
