@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { deleteProduct, toggleProductStatus } from "@/lib/actions/product";
 import { filterUniqueVariantProducts } from "@/lib/utils/variantFilter";
-import { Plus, Search, Edit3, Copy, Trash2, Tag, Package, Image as ImageIcon, Loader2, Pause, Play, Layers, BookOpen } from "lucide-react";
+import { Plus, Search, Edit3, Copy, Trash2, Tag, Package, Image as ImageIcon, Loader2, Pause, Play, Layers, BookOpen, Sparkles } from "lucide-react";
 
 export default function InventarioAdmin() {
   const [products, setProducts] = useState<any[]>([]);
@@ -12,6 +12,7 @@ export default function InventarioAdmin() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "pre_aggregation">("all");
   const [loading, setLoading] = useState(true);
+  const [sanitizing, setSanitizing] = useState(false);
 
   useEffect(() => {
     fetchProducts();
@@ -53,6 +54,27 @@ export default function InventarioAdmin() {
     await toggleProductStatus(id, newStatus);
   }
 
+  async function handleSanitizeBrand() {
+    if (!confirm("¿Reemplazar todas las menciones de 'Gabrielas Flowers' o 'Flowers For You' por 'Bonbon Flowers' en los productos de MongoDB?")) {
+      return;
+    }
+    setSanitizing(true);
+    try {
+      const res = await fetch("/api/admin/products/sanitize-brand", { method: "POST" });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        alert(`Listo: se actualizaron ${data.updatedCount} productos en MongoDB.`);
+        await fetchProducts();
+      } else {
+        alert(data.error || "No se pudo completar la limpieza.");
+      }
+    } catch {
+      alert("Error de conexión al limpiar textos.");
+    } finally {
+      setSanitizing(false);
+    }
+  }
+
   // Lista base: filtra variantes secundarias/hijas de forma transparente
   const displayProducts = filterUniqueVariantProducts(products);
 
@@ -89,6 +111,15 @@ export default function InventarioAdmin() {
           <p className="text-xs text-gray-400">Total: {displayProducts.length} productos registrados</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          <button
+            type="button"
+            onClick={handleSanitizeBrand}
+            disabled={sanitizing}
+            className="bg-emerald-700 text-white px-5 py-3 rounded-full font-bold text-sm hover:bg-emerald-800 transition-colors shadow-md flex items-center gap-2 disabled:opacity-60 cursor-pointer"
+          >
+            {sanitizing ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
+            <span>{sanitizing ? "Limpiando..." : "Limpiar Marca en Textos"}</span>
+          </button>
           <Link
             href="/admin/catalogo"
             className="bg-[#C5A059] text-stone-950 px-5 py-3 rounded-full font-bold text-sm hover:bg-[#d8b56f] transition-all shadow-md flex items-center gap-2"
