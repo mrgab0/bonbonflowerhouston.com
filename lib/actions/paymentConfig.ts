@@ -5,6 +5,16 @@ import { PaymentConfig } from "@/lib/models/PaymentConfig";
 import { revalidatePath } from "next/cache";
 
 const DEFAULT_PAYMENT_CONFIGS: Record<string, any> = {
+  stripe: {
+    methodId: "stripe",
+    title: "Tarjeta / Apple Pay (Stripe)",
+    holderName: "Stripe Checkout Seguro",
+    accountDetail: "Visa, Mastercard, AMEX, Apple Pay & Google Pay",
+    qrImage: "",
+    instructions: "1. Haz clic en 'Confirmar Pedido' abajo.\n2. Serás redirigido a la pasarela encriptada de Stripe.\n3. Paga con tu tarjeta, Apple Pay o Google Pay y volverás automáticamente a la confirmación.",
+    linkUrl: "",
+    isActive: true,
+  },
   zelle: {
     methodId: "zelle",
     title: "Zelle",

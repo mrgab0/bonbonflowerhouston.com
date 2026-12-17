@@ -6,6 +6,7 @@ import { CheckCircle2, MessageCircle, Home, Truck } from "lucide-react";
 import { OrderSummary } from "@/components/shop/OrderSummary";
 import { PrintInvoiceClientButton } from "@/components/shop/PrintInvoiceClientButton";
 import { getClientPreferredLanguage } from "@/lib/posPrinterClient";
+import { useCart } from "@/components/shop/Cart/CartContext";
 
 interface CheckoutConfirmationClientProps {
   orderId: string;
@@ -21,6 +22,17 @@ export function CheckoutConfirmationClient({
   const [lang, setLang] = useState<"es" | "en">(
     locale === "es" ? "es" : "en"
   );
+
+  const { clearCart } = useCart();
+
+  useEffect(() => {
+    if (order?.paymentRef?.startsWith("STRIPE")) {
+      clearCart();
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("currentCartToken");
+      }
+    }
+  }, [order?.paymentRef]);
 
   useEffect(() => {
     if (locale === "en") {

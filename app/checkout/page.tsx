@@ -16,6 +16,7 @@ import { Zap, Rocket, Truck, Sun, Clock, Moon, Store, ShieldCheck, CheckCircle2,
 
 
 const PaymentLogos = {
+  stripe: <svg viewBox="0 0 38 24" width="38" height="24" className="w-8 h-auto"><rect width="38" height="24" rx="4" fill="#635BFF"/><path d="M16.6 10.1c0-.7.6-1 1.5-1 1.3 0 3 .4 4.3 1.1V6.8c-1.4-.6-2.9-.9-4.3-.9-3.5 0-5.8 1.8-5.8 4.8 0 4.7 6.5 3.9 6.5 6 0 .8-.7 1.1-1.7 1.1-1.5 0-3.4-.6-4.9-1.4v3.5c1.6.7 3.3 1 4.9 1 3.6 0 6-1.8 6-4.8 0-5.1-6.5-4.2-6.5-6z" fill="#fff"/></svg>,
   zelle: <svg viewBox="0 0 38 24" width="38" height="24" className="w-8 h-auto"><path d="M0 0h38v24H0z" fill="#6d2277"/><path d="M10 5h18v3l-10 8h10v5H10v-3l10-8H10z" fill="#fff"/></svg>,
   cashapp: <svg viewBox="0 0 38 24" width="38" height="24" className="w-8 h-auto"><rect width="38" height="24" fill="#00D632"/><path d="M19 6v12M14 9h7a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h6" stroke="#fff" strokeWidth="2" strokeLinecap="round" fill="none"/></svg>,
   paypal: <svg viewBox="0 0 38 24" width="38" height="24" className="w-8 h-auto"><path d="M0 0h38v24H0z" fill="#003087"/><path d="M10 5h18v14H10z" fill="#009cde"/></svg>,
@@ -262,6 +263,7 @@ function CheckoutContent() {
   };
 
   const rawPaymentMethods = [
+    { id: "stripe", label: "Tarjeta / Apple Pay" },
     { id: "zelle", label: "Zelle" },
     { id: "cashapp", label: "CashApp" },
     { id: "paypal", label: "PayPal" },
@@ -290,6 +292,8 @@ function CheckoutContent() {
       (typeof window !== "undefined" ? localStorage.getItem("currentCartToken") : "") ||
       undefined;
 
+    const isStripe = selectedPayment === "stripe" || data.get("paymentMethod")?.toString() === "stripe";
+
     const orderData = {
       customerName: data.get("name")?.toString() || "",
       customerEmail: data.get("email")?.toString() || "",
@@ -306,7 +310,7 @@ function CheckoutContent() {
       taxAmount: taxAmount,
       cardMessage: data.get("cardMessage")?.toString() || cardMessage || "",
       paymentMethod: data.get("paymentMethod")?.toString() || "",
-      paymentRef: data.get("paymentRef")?.toString() || "N/A",
+      paymentRef: isStripe ? "STRIPE_PENDING" : (data.get("paymentRef")?.toString() || "N/A"),
       items: cartItems,
       total: finalTotal,
       cartToken: activeCartToken,
@@ -316,10 +320,6 @@ function CheckoutContent() {
     const result = await createOrder(orderData, existingOrderId);
     
     if (result.success) {
-      clearCart();
-      if (typeof window !== "undefined") {
-        localStorage.removeItem("currentCartToken");
-      }
       localStorage.setItem("lastOrderId", result.orderId);
       localStorage.setItem("customerName", orderData.customerName);
       localStorage.setItem("customerEmail", orderData.customerEmail);
@@ -327,6 +327,41 @@ function CheckoutContent() {
       localStorage.setItem("customerAddress", orderData.address);
 
       const isSpanish = typeof window !== "undefined" && window.location.pathname.startsWith("/es");
+
+      if (isStripe) {
+        try {
+          const itemsSummary = cartItems.map((i) => `${i.quantity}x ${i.name}`).join(", ").slice(0, 120);
+          const stripeRes = await fetch("/api/stripe/checkout-session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              orderId: result.orderId,
+              total: finalTotal,
+              customerEmail: orderData.customerEmail,
+              locale: isSpanish ? "es" : "en",
+              itemsSummary,
+            }),
+          });
+          const stripeJson = await stripeRes.json();
+          if (stripeJson.success && stripeJson.url) {
+            window.location.href = stripeJson.url;
+            return;
+          }
+          alert(stripeJson.error || "No se pudo conectar con Stripe.");
+          setLoading(false);
+          return;
+        } catch (err) {
+          console.error("Error redirigiendo a Stripe:", err);
+          alert("Error al iniciar el pago con Stripe.");
+          setLoading(false);
+          return;
+        }
+      }
+
+      clearCart();
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("currentCartToken");
+      }
       router.push(isSpanish ? `/es/checkout/confirmacion?orderId=${result.orderId}` : `/checkout/confirmacion?orderId=${result.orderId}`);
     } else {
       alert("Error al procesar pedido");
@@ -636,10 +671,16 @@ function CheckoutContent() {
 
                   <input 
                     name="paymentRef" 
-                    placeholder={selectedPayment === 'efectivo' ? "No requerido para pago en efectivo" : "Número o Código de Referencia de Pago *"} 
+                    placeholder={
+                      selectedPayment === 'efectivo'
+                        ? "No requerido para pago en efectivo"
+                        : selectedPayment === 'stripe'
+                        ? "Se verificará automáticamente al pagar en Stripe ✓"
+                        : "Número o Código de Referencia de Pago *"
+                    } 
                     className="w-full p-3.5 border border-gray-300 dark:border-gray-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#FF97A4] font-medium text-gray-900 dark:text-white bg-white dark:bg-gray-900 placeholder:text-gray-400" 
-                    disabled={selectedPayment === 'efectivo'}
-                    required={selectedPayment !== 'efectivo'}
+                    disabled={selectedPayment === 'efectivo' || selectedPayment === 'stripe'}
+                    required={selectedPayment !== 'efectivo' && selectedPayment !== 'stripe'}
                   />
                 </div>
 
