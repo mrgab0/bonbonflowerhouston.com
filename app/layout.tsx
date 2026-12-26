@@ -120,6 +120,9 @@ export const metadata: Metadata = {
     },
   },
   manifest: "/manifest.json",
+  verification: {
+    google: "upJgSsJ6sOTwQ5WrNMP_RoUF3Ai55fqKogoQGgSQbKE",
+  },
   icons: {
     icon: "https://bonbonflowershouston.com/logo.png",
     apple: "https://bonbonflowershouston.com/logo.png",
