@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = (
+const RAW_SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "https://www.bonbonflowershouston.com")
 ).replace(/\/+$/, "");
+
+// Unifica dominio canónico con www. (evita 216 redirecciones 308 en sitemap/canonical/llms.txt)
+export const SITE_URL = RAW_SITE_URL.replace(
+  /^https?:\/\/bonbonflowershouston\.com$/i,
+  "https://www.bonbonflowershouston.com"
+);
 
 export const BUSINESS_INFO = {
   name: "Bonbon Flowers Houston",
