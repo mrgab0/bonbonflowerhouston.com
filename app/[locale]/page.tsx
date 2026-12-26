@@ -5,6 +5,8 @@ import { PillarsOfExcellence } from "@/components/shop/PillarsOfExcellence";
 import { HomeProductShowcase } from "@/components/shop/HomeProductShowcase";
 import { HoustonDeliveryBanner } from "@/components/shop/HoustonDeliveryBanner";
 import { StoreLocationSection } from "@/components/shop/StoreLocationSection";
+import { HomeSeoFaqSection } from "@/components/shop/HomeSeoFaqSection";
+import { constructMetadata } from "@/lib/seo-utils";
 import dbConnect from "@/lib/db";
 import { Product } from "@/lib/models/Product";
 import { getSiteConfig } from "@/lib/actions/siteConfig";
@@ -26,6 +28,26 @@ const Footer = dynamic(
 );
 
 export const revalidate = 60;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const isEs = locale === "es";
+  return constructMetadata({
+    title: isEs
+      ? "Florería en Houston TX | Flores a Domicilio el Mismo Día"
+      : "Same-Day Luxury Flower Delivery in Houston, TX",
+    description: isEs
+      ? "Bonbon Flowers Houston: rosas ecuatorianas, ramos de lujo y regalos con entrega el mismo día en Houston, TX (9546 Hammerly Blvd, 77080)."
+      : "Bonbon Flowers Houston: luxury Ecuadorian roses, custom bouquets & gifts with same-day delivery in Houston, TX (9546 Hammerly Blvd, 77080).",
+    path: isEs ? "/es" : "/",
+    locale: isEs ? "es" : "en",
+    languages: {
+      "en-US": "https://www.bonbonflowershouston.com",
+      "es-US": "https://www.bonbonflowershouston.com/es",
+      "x-default": "https://www.bonbonflowershouston.com",
+    },
+  });
+}
 
 export default async function LocalizedHome({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -113,6 +135,9 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
         embedHtml={siteConfig?.socialEmbedHtml}
         instagramUrl={siteConfig?.instagramUrl || "https://www.instagram.com/bonbonflowers__?stkn=MXBnc3hsbHVlM3psMQ=="}
       />
+
+      {/* Sección SEO/GEO: Preguntas Frecuentes, Enlaces Internos y JSON-LD Florist + FAQPage */}
+      <HomeSeoFaqSection locale={locale === "es" ? "es" : "en"} siteConfig={siteConfig} />
 
       {/* Footer de Lujo */}
       <Footer siteConfig={siteConfig} />

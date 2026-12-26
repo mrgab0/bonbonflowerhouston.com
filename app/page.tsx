@@ -4,6 +4,7 @@ import { PillarsOfExcellence } from "@/components/shop/PillarsOfExcellence";
 import { HomeProductShowcase } from "@/components/shop/HomeProductShowcase";
 import { HoustonDeliveryBanner } from "@/components/shop/HoustonDeliveryBanner";
 import { StoreLocationSection } from "@/components/shop/StoreLocationSection";
+import { HomeSeoFaqSection } from "@/components/shop/HomeSeoFaqSection";
 import dbConnect from "@/lib/db";
 import { Product } from "@/lib/models/Product";
 import { getSiteConfig } from "@/lib/actions/siteConfig";
@@ -108,6 +109,9 @@ export default async function Home() {
         embedHtml={siteConfig?.socialEmbedHtml}
         instagramUrl={siteConfig?.instagramUrl || "https://www.instagram.com/bonbonflowers__?stkn=MXBnc3hsbHVlM3psMQ=="}
       />
+
+      {/* Sección SEO/GEO: Preguntas Frecuentes, Enlaces Internos y JSON-LD Florist + FAQPage */}
+      <HomeSeoFaqSection locale="en" siteConfig={siteConfig} />
 
       {/* Footer de Lujo */}
       <Footer siteConfig={siteConfig} />

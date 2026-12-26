@@ -4,6 +4,49 @@ import { Addon } from "@/lib/models/Addon";
 import { notFound, redirect } from "next/navigation";
 import { ProductDetail } from "@/components/shop/ProductDetail";
 import { normalizeAddon } from "@/lib/utils/addonCategories";
+import {
+  SITE_URL,
+  constructMetadata,
+  getBreadcrumbSchema,
+  getProductSchema,
+  safeJsonLd,
+} from "@/lib/seo-utils";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  try {
+    await dbConnect();
+    const { slug } = await params;
+    const prod: any = await Product.findOne({ slug, isActive: { $ne: false }, isDeleted: { $ne: true } })
+      .select("name description images price slug category")
+      .lean();
+    if (!prod) {
+      return { title: "Arrangement Not Found" };
+    }
+    const priceStr = Number(prod.price || 0).toFixed(2);
+    const shortDesc =
+      (typeof prod.description === "string" && prod.description.replace(/\s+/g, " ").trim().slice(0, 155)) ||
+      `Order ${prod.name} ($${priceStr}) with same-day flower delivery in Houston, TX from Bonbon Flowers Houston.`;
+    return constructMetadata({
+      title: `${prod.name} — $${priceStr} | Houston Delivery`,
+      description: shortDesc,
+      image: Array.isArray(prod.images) ? prod.images[0] : undefined,
+      path: `/productos/${prod.slug}`,
+      locale: "en",
+      languages: {
+        "en-US": `${SITE_URL}/productos/${prod.slug}`,
+        "es-US": `${SITE_URL}/es/productos/${prod.slug}`,
+        "x-default": `${SITE_URL}/productos/${prod.slug}`,
+      },
+    });
+  } catch {
+    return { title: "Bonbon Flowers Houston" };
+  }
+}
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   await dbConnect();
@@ -56,5 +99,23 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   // Convertimos a JSON plano para que React pueda pasarlo a un Client Component
   const product = JSON.parse(JSON.stringify(productDoc));
 
-  return <ProductDetail product={product} />;
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", url: SITE_URL },
+    { name: "Catalog", url: `${SITE_URL}/productos` },
+    { name: product.name, url: `${SITE_URL}/productos/${product.slug}` },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(getProductSchema(product, "en")) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }}
+      />
+      <ProductDetail product={product} />
+    </>
+  );
 }

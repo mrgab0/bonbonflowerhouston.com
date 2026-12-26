@@ -9,6 +9,7 @@ import dynamic from "next/dynamic";
 import { getThemeConfigAction } from "@/lib/actions/theme";
 import { getDoorDashConfigAction } from "@/lib/actions/doordash";
 import { DeferredGlobalWidgets } from "@/components/layout/DeferredGlobalWidgets";
+import { BUSINESS_INFO, SITE_URL } from "@/lib/seo-utils";
 
 const PedidoFlotante = dynamic(() => import("@/components/shop/PedidoFlotante").then((m) => m.PedidoFlotante));
 const ShoppingCartComponent = dynamic(() => import("@/components/shop/Cart/ShoppingCart").then((m) => m.ShoppingCartComponent));
@@ -47,8 +48,59 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Bonbon Flowers Houston",
-  description: "Luxury floral boutique in Houston, TX with same-day hand delivery",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Bonbon Flowers Houston | Same-Day Luxury Flower Delivery",
+    template: "%s | Bonbon Flowers Houston",
+  },
+  description:
+    "Luxury boutique florist in Spring Branch West, Houston, TX (9546 Hammerly Blvd, 77080). Same-day delivery of Ecuadorian roses, custom bouquets, chocolates & gifts.",
+  keywords: [
+    "flower delivery houston",
+    "same day flower delivery houston",
+    "roses delivery houston",
+    "houston florist",
+    "floreria en houston tx",
+    "flores a domicilio houston",
+    "bonbon flowers houston",
+  ],
+  alternates: {
+    canonical: SITE_URL,
+    languages: {
+      "en-US": SITE_URL,
+      "es-US": `${SITE_URL}/es`,
+      "x-default": SITE_URL,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    alternateLocale: ["es_US"],
+    url: SITE_URL,
+    siteName: BUSINESS_INFO.name,
+    title: "Bonbon Flowers Houston | Same-Day Luxury Flower Delivery",
+    description:
+      "Haute couture roses & luxury floral arrangements with same-day hand delivery across Houston, TX.",
+    images: [{ url: BUSINESS_INFO.logoUrl, alt: "Bonbon Flowers Houston" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bonbon Flowers Houston | Same-Day Luxury Flower Delivery",
+    description:
+      "Haute couture roses & luxury floral arrangements with same-day hand delivery across Houston, TX.",
+    images: [BUSINESS_INFO.logoUrl],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   manifest: "/manifest.json",
   icons: {
     icon: "https://bonbonflowershouston.com/logo.png",
