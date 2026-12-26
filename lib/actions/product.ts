@@ -3,6 +3,7 @@
 import dbConnect from "@/lib/db";
 import { Product, slugify } from "@/lib/models/Product";
 import { revalidatePath } from "next/cache";
+import { notifyIndexNow } from "@/lib/utils/indexnow";
 import { redirect } from "next/navigation";
 
 // --- PRODUCT ACTIONS ---
@@ -82,6 +83,11 @@ export async function createProduct(formData: FormData) {
     const saved = await newProduct.save();
     revalidatePath("/admin/productos");
     revalidatePath("/");
+    revalidatePath("/productos");
+    revalidatePath("/sitemap.xml");
+    if (slug) {
+      notifyIndexNow([`/productos/${slug}`, `/es/productos/${slug}`, "/productos", "/"]).catch(() => {});
+    }
     return { success: true, id: saved._id.toString() };
   } catch (error) {
     console.error("Error al crear:", error);
@@ -310,6 +316,11 @@ export async function updateProduct(id: string, formData: FormData) {
 
     revalidatePath("/admin/productos");
     revalidatePath("/");
+    revalidatePath("/productos");
+    revalidatePath("/sitemap.xml");
+    if (slug) {
+      notifyIndexNow([`/productos/${slug}`, `/es/productos/${slug}`, "/productos", "/"]).catch(() => {});
+    }
     return { success: true, id: updated?._id.toString() };
   } catch (error) {
     console.error("Error al editar producto:", error);

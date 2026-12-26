@@ -4,6 +4,20 @@ import { Product } from "@/lib/models/Product";
 import { getAddons } from "@/lib/actions/addon";
 import { CatalogClient } from "@/components/shop/CatalogClient";
 import { filterUniqueVariantProducts } from "@/lib/utils/variantFilter";
+import { SITE_URL, constructMetadata } from "@/lib/seo-utils";
+
+export const metadata = constructMetadata({
+  title: "Flower Catalog | Luxury Bouquets & Roses Houston",
+  description:
+    "Browse all luxury rose bouquets, hatboxes, teddy bears, chocolates & gifts with same-day flower delivery in Houston, TX.",
+  path: "/productos",
+  locale: "en",
+  languages: {
+    "en-US": `${SITE_URL}/productos`,
+    "es-US": `${SITE_URL}/es/productos`,
+    "x-default": `${SITE_URL}/productos`,
+  },
+});
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;

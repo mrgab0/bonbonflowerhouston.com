@@ -3,6 +3,7 @@ import dbConnect from "@/lib/db";
 import { Product } from "@/lib/models/Product";
 import { Post } from "@/lib/models/Post";
 import { SITE_URL } from "@/lib/seo-utils";
+import { HOUSTON_NEIGHBORHOODS } from "@/lib/seo-landings";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 3600;
@@ -15,8 +16,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/es`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
     { url: `${SITE_URL}/same-day-flower-delivery-houston`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${SITE_URL}/roses-delivery-houston`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${SITE_URL}/birthday-flower-delivery-houston`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/anniversary-flowers-houston`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/funeral-sympathy-flowers-houston`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/es/delivery-houston`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/es/ramos-de-rosas-houston`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    ...HOUSTON_NEIGHBORHOODS.map((n) => ({
+      url: `${SITE_URL}/houston/${n.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
     { url: `${SITE_URL}/productos`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/es/productos`, lastModified: now, changeFrequency: "daily", priority: 0.85 },
     { url: `${SITE_URL}/nosotros`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },

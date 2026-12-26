@@ -31,6 +31,14 @@ export function HomeSeoFaqSection({
       label: isSpanish ? "Roses Delivery Houston (EN)" : "Roses Delivery Houston",
     },
     {
+      href: "/birthday-flower-delivery-houston",
+      label: isSpanish ? "Birthday Flowers Houston (EN)" : "Birthday Flowers Houston",
+    },
+    {
+      href: "/anniversary-flowers-houston",
+      label: isSpanish ? "Anniversary Flowers Houston (EN)" : "Anniversary Flowers Houston",
+    },
+    {
       href: "/funeral-sympathy-flowers-houston",
       label: isSpanish
         ? "Funeral & Sympathy Flowers Houston (EN)"
@@ -42,6 +50,15 @@ export function HomeSeoFaqSection({
         ? "Flores a Domicilio en Houston (ES)"
         : "Flores a Domicilio Houston (ES)",
     },
+    {
+      href: "/es/ramos-de-rosas-houston",
+      label: isSpanish ? "Ramos de Rosas en Houston (ES)" : "Ramos de Rosas Houston (ES)",
+    },
+    { href: "/houston/river-oaks", label: "River Oaks" },
+    { href: "/houston/the-galleria", label: "The Galleria" },
+    { href: "/houston/memorial", label: "Memorial" },
+    { href: "/houston/katy", label: "Katy" },
+    { href: "/houston/the-woodlands", label: "The Woodlands" },
   ];
 
   return (

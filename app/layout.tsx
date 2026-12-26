@@ -10,6 +10,24 @@ import { getThemeConfigAction } from "@/lib/actions/theme";
 import { getDoorDashConfigAction } from "@/lib/actions/doordash";
 import { DeferredGlobalWidgets } from "@/components/layout/DeferredGlobalWidgets";
 import { BUSINESS_INFO, SITE_URL } from "@/lib/seo-utils";
+import { unstable_cache } from "next/cache";
+import dbConnect from "@/lib/db";
+import { SiteConfig } from "@/lib/models/SiteConfig";
+
+const getCachedGaId = unstable_cache(
+  async (): Promise<string> => {
+    try {
+      await dbConnect();
+      const cfg: any = await SiteConfig.findOne({ key: "global" }).select("googleAnalyticsId").lean();
+      const id = String(cfg?.googleAnalyticsId || "").trim();
+      return /^G-[A-Z0-9]+$/i.test(id) ? id : "";
+    } catch {
+      return "";
+    }
+  },
+  ["global-ga4-id"],
+  { revalidate: 300 }
+);
 
 const PedidoFlotante = dynamic(() => import("@/components/shop/PedidoFlotante").then((m) => m.PedidoFlotante));
 const ShoppingCartComponent = dynamic(() => import("@/components/shop/Cart/ShoppingCart").then((m) => m.ShoppingCartComponent));
@@ -117,9 +135,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [themeRes, doorDashRes] = await Promise.all([
+  const [themeRes, doorDashRes, gaId] = await Promise.all([
     getThemeConfigAction(),
     getDoorDashConfigAction(),
+    getCachedGaId(),
   ]);
   const theme = themeRes.theme;
   const doordashConfig = doorDashRes.config;
@@ -264,6 +283,21 @@ export default async function RootLayout({
             `,
           }}
         />
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script
+              id="ga4-init"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`,
+              }}
+            />
+          </>
+        )}
       </head>
       <body className="font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>

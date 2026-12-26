@@ -191,7 +191,139 @@ export const SEO_LANDINGS: Record<string, SeoLandingConfig> = {
       },
     ],
   },
+  "birthday-en": {
+    id: "birthday-en",
+    locale: "en",
+    path: "/birthday-flower-delivery-houston",
+    metaTitle: "Birthday Flower Delivery Houston, TX",
+    metaDescription:
+      "Send luxury birthday roses, balloons, teddy bears & chocolates with same-day birthday flower delivery in Houston, TX from Bonbon Flowers Houston.",
+    eyebrow: "BIRTHDAY FLOWERS • HOUSTON, TX",
+    h1: "Birthday Flower Delivery in Houston, TX",
+    intro:
+      "Celebrate unforgettable birthdays with vibrant rose bouquets, Ferrero Rocher chocolates, balloons, and personalized ribbons delivered same day across Houston.",
+    serviceType: "Birthday Flower Delivery",
+    filterKeywords: ["birthday", "cumple", "sunflower", "girasol", "pink", "glam", "bouquet"],
+    zones: HOUSTON_ZONES,
+    zips: HOUSTON_ZIPS,
+    faqs: [
+      {
+        question: "Can I schedule birthday flower delivery in advance in Houston?",
+        answer:
+          "Yes. Choose morning (8 AM–12 PM), afternoon (1 PM–6 PM), night surprise (8 PM–10 PM), Express VIP (30–45 min), or standard 3-hour delivery.",
+      },
+      {
+        question: "Can I add a balloon or chocolates to a birthday bouquet?",
+        answer:
+          "Yes. Every product page lets you add foil balloons, Ferrero Rocher chocolates, plush teddy bears, and a custom card message.",
+      },
+    ],
+  },
+  "anniversary-en": {
+    id: "anniversary-en",
+    locale: "en",
+    path: "/anniversary-flowers-houston",
+    metaTitle: "Anniversary Flowers & Romantic Roses Houston, TX",
+    metaDescription:
+      "Romantic red, blush & custom 50–100 rose bouquets for anniversaries with same-day luxury delivery in Houston, TX.",
+    eyebrow: "ANNIVERSARY & ROMANCE • HOUSTON, TX",
+    h1: "Anniversary Flowers & Romantic Roses in Houston, TX",
+    intro:
+      "Mark your milestone with statement 25, 50, and 100 long-stem Ecuadorian rose arrangements hand-delivered throughout Houston with optional custom satin ribbons.",
+    serviceType: "Anniversary Flower Delivery",
+    filterKeywords: ["anniversary", "love", "romance", "red", "rojo", "heart", "forever"],
+    zones: HOUSTON_ZONES,
+    zips: HOUSTON_ZIPS,
+    faqs: [
+      {
+        question: "What are the best anniversary flowers for same-day Houston delivery?",
+        answer:
+          "Our 50 and 100 red Ecuadorian rose bouquets, heart-shaped boxes, and Toffee Romance designs are our most requested anniversary gifts in Houston.",
+      },
+      {
+        question: "Do you offer surprise night delivery in Houston?",
+        answer:
+          "Yes. Night Surprise delivery operates between 8 PM and 10 PM ($2.50/mile from 9546 Hammerly Blvd, TX 77080).",
+      },
+    ],
+  },
+  "ramos-rosas-es": {
+    id: "ramos-rosas-es",
+    locale: "es",
+    path: "/es/ramos-de-rosas-houston",
+    alternatePath: "/roses-delivery-houston",
+    alternateLocale: "en-US",
+    metaTitle: "Ramos de Rosas en Houston, TX | Envío el Mismo Día",
+    metaDescription:
+      "Ordena ramos de 25, 50 y 100 rosas ecuatorianas en Houston, TX con chocolates, peluches y listón personalizado. Entrega el mismo día.",
+    eyebrow: "RAMOS DE ROSAS • HOUSTON, TX",
+    h1: "Ramos de Rosas en Houston, TX",
+    intro:
+      "Ramos de lujo de 25, 50 y 100 rosas ecuatorianas frescas elaborados en nuestro taller de Spring Branch West (9546 Hammerly Blvd) con entrega el mismo día en todo Houston.",
+    serviceType: "Entrega de Ramos de Rosas en Houston",
+    filterKeywords: ["rose", "rosa", "bouquet", "ramo", "buchon", "corazon", "heart"],
+    zones: HOUSTON_ZONES,
+    zips: HOUSTON_ZIPS,
+    faqs: [
+      {
+        question: "¿Tienen ramos de 50 y 100 rosas con entrega hoy en Houston?",
+        answer:
+          "Sí. Contamos con ramos de 25, 50 y 100 rosas en rojo, rosa claro, hot pink, blanco, morado y bicolor listos para entrega el mismo día en Houston.",
+      },
+      {
+        question: "¿Puedo personalizar el listón y la tarjeta?",
+        answer:
+          "Sí. Puedes agregar tu mensaje en la cinta satinada y en la tarjeta caligrafiada directamente al hacer tu pedido.",
+      },
+    ],
+  },
 };
+
+export interface NeighborhoodDef {
+  slug: string;
+  name: string;
+  zips: string[];
+}
+
+export const HOUSTON_NEIGHBORHOODS: NeighborhoodDef[] = [
+  { slug: "river-oaks", name: "River Oaks", zips: ["77019", "77027"] },
+  { slug: "the-galleria", name: "The Galleria", zips: ["77056", "77057"] },
+  { slug: "memorial", name: "Memorial", zips: ["77024", "77079"] },
+  { slug: "katy", name: "Katy, TX", zips: ["77449", "77450", "77494"] },
+  { slug: "the-woodlands", name: "The Woodlands, TX", zips: ["77380", "77381", "77382"] },
+  { slug: "spring-branch", name: "Spring Branch", zips: ["77080", "77055"] },
+  { slug: "heights", name: "Houston Heights", zips: ["77008", "77007"] },
+  { slug: "downtown", name: "Downtown Houston", zips: ["77002", "77010"] },
+  { slug: "medical-center", name: "Texas Medical Center", zips: ["77030", "77025"] },
+];
+
+export function buildNeighborhoodLanding(slug: string): SeoLandingConfig | null {
+  const n = HOUSTON_NEIGHBORHOODS.find((item) => item.slug === slug);
+  if (!n) return null;
+  return {
+    id: `houston-${n.slug}`,
+    locale: "en",
+    path: `/houston/${n.slug}`,
+    metaTitle: `Flower Delivery in ${n.name} | Same-Day Florist`,
+    metaDescription: `Same-day luxury flower and rose delivery to ${n.name} (${n.zips.join(", ")}) from Bonbon Flowers Houston at 9546 Hammerly Blvd.`,
+    eyebrow: `${n.name.toUpperCase()} • SAME-DAY DELIVERY`,
+    h1: `Flower Delivery in ${n.name}`,
+    intro: `Order hand-arranged Ecuadorian roses, custom bouquets, chocolates, and gifts delivered directly to ${n.name} (${n.zips.join(", ")}) from our Spring Branch West studio.`,
+    serviceType: `Same-Day Flower Delivery in ${n.name}`,
+    zones: [n.name, ...HOUSTON_ZONES.filter((z) => z !== n.name)],
+    zips: Array.from(new Set([...n.zips, ...HOUSTON_ZIPS])),
+    faqs: [
+      {
+        question: `Do you offer same-day flower delivery to ${n.name}?`,
+        answer: `Yes. Bonbon Flowers Houston delivers to ${n.name} (${n.zips.join(", ")}) the same day via Express VIP (30–45 min), Priority (1h), Standard (3h), or scheduled delivery windows.`,
+      },
+      {
+        question: `How is delivery priced to ${n.name}?`,
+        answer: `Delivery is calculated per mile from 9546 Hammerly Boulevard, Houston, TX 77080: $1.00/mile (scheduled), $1.25/mile (3h standard), $2.00/mile (1h priority), $2.50/mile (night), or $3.00/mile (VIP). Studio pickup is free.`,
+      },
+    ],
+  };
+}
 
 export function getLandingUrl(cfg: SeoLandingConfig): string {
   return `${SITE_URL}${cfg.path}`;
