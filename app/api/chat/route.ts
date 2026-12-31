@@ -256,24 +256,27 @@ Reglas estrictas de conversación humana y corta:
         parts: [{ text: m.text.slice(0, 1500) }]
       }));
 
-    // 4. Llamar a la API de Gemini con modelos oficiales de alta velocidad y Free Tier
+    // 4. Llamar a la API de Gemini con modelos activos de baja latencia y timeout estricto por intento
     const modelsToTry = [
-      'gemini-flash-latest',
       'gemini-3.5-flash-lite',
       'gemini-3.1-flash-lite',
-      'gemini-3.8-flash',
-      'gemini-3.6-flash',
-      'gemini-2.5-flash-lite',
-      'gemini-2.0-flash-lite'
+      'gemini-flash-latest',
     ];
     let aiResponseText = "";
     let lastError: any = null;
+    const loopStart = Date.now();
+    const TOTAL_BUDGET_MS = 14000;
 
     for (const model of modelsToTry) {
+      const remainingMs = TOTAL_BUDGET_MS - (Date.now() - loopStart);
+      if (remainingMs < 1500) break;
+      const attemptTimeoutMs = Math.min(6500, remainingMs);
+
       try {
         const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(attemptTimeoutMs),
           body: JSON.stringify({
             contents: formattedContents,
             systemInstruction: {
@@ -282,7 +285,7 @@ Reglas estrictas de conversación humana y corta:
             generationConfig: {
               temperature: 0.65,
               topP: 0.9,
-              maxOutputTokens: 1024
+              maxOutputTokens: 512
             }
           })
         });

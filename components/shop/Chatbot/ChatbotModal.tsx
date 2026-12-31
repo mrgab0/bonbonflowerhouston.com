@@ -566,15 +566,37 @@ export const ChatbotModal = () => {
     ]);
   };
 
+  const renderBoldSegments = (segment: string, keyPrefix: string) => {
+    const boldRegex = /\*\*([^*]+)\*\*/g;
+    const nodes: React.ReactNode[] = [];
+    let last = 0;
+    let bMatch;
+    while ((bMatch = boldRegex.exec(segment)) !== null) {
+      if (bMatch.index > last) {
+        nodes.push(segment.substring(last, bMatch.index));
+      }
+      nodes.push(
+        <strong key={`${keyPrefix}-b-${bMatch.index}`} className="font-bold">
+          {bMatch[1]}
+        </strong>
+      );
+      last = boldRegex.lastIndex;
+    }
+    if (last < segment.length) {
+      nodes.push(segment.substring(last));
+    }
+    return nodes.length > 0 ? nodes : segment;
+  };
+
   const renderFormattedText = (text: string) => {
     const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
-    const parts = [];
+    const parts: React.ReactNode[] = [];
     let lastIndex = 0;
     let match;
 
     while ((match = linkRegex.exec(text)) !== null) {
       if (match.index > lastIndex) {
-        parts.push(text.substring(lastIndex, match.index));
+        parts.push(renderBoldSegments(text.substring(lastIndex, match.index), `t-${match.index}`));
       }
       const [, label, url] = match;
       parts.push(
@@ -603,7 +625,7 @@ export const ChatbotModal = () => {
     }
 
     if (lastIndex < text.length) {
-      parts.push(text.substring(lastIndex));
+      parts.push(renderBoldSegments(text.substring(lastIndex), "tail"));
     }
 
     return parts.length > 0 ? parts : text;
