@@ -293,6 +293,48 @@ export function getFaqSchema(faqs: FaqItem[]): Record<string, any> {
 }
 
 /**
+ * Schema.org Article para posts del blog floral (/nosotros/[slug] y /es/nosotros/[slug]).
+ */
+export function getArticleSchema(
+  post: any,
+  locale: "en" | "es" = "en"
+): Record<string, any> {
+  const prefix = locale === "es" ? "/es" : "";
+  const url = `${SITE_URL}${prefix}/nosotros/${post.slug}`;
+  const published = post.createdAt ? new Date(post.createdAt).toISOString() : undefined;
+  const modified = post.updatedAt ? new Date(post.updatedAt).toISOString() : published;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt || post.title,
+    image: [post.mainImage || BUSINESS_INFO.logoUrl],
+    inLanguage: locale === "es" ? "es-US" : "en-US",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    ...(published ? { datePublished: published } : {}),
+    ...(modified ? { dateModified: modified } : {}),
+    author: {
+      "@type": "Organization",
+      name: BUSINESS_INFO.name,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Florist",
+      "@id": `${SITE_URL}/#florist`,
+      name: BUSINESS_INFO.name,
+      logo: {
+        "@type": "ImageObject",
+        url: BUSINESS_INFO.logoUrl,
+      },
+    },
+  };
+}
+
+/**
  * Helper centralizado para generar Metadata Next.js con canonical, hreflang, OpenGraph y Twitter.
  */
 export function constructMetadata({

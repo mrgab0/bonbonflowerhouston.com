@@ -10,6 +10,8 @@ export default function AdminSeoPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
+  const [indexNowLoading, setIndexNowLoading] = useState(false);
+  const [indexNowStatus, setIndexNowStatus] = useState<string | null>(null);
 
   // Estados locales para la previsualización en tiempo real
   const [title, setTitle] = useState("");
@@ -62,6 +64,28 @@ export default function AdminSeoPage() {
       loadConfig();
     } else {
       alert("Error al actualizar la configuración de SEO.");
+    }
+  }
+
+  async function handleBulkIndexNow() {
+    setIndexNowLoading(true);
+    setIndexNowStatus(null);
+    try {
+      const res = await fetch("/api/indexnow", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ all: true }),
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        setIndexNowStatus(`✓ ${json.submitted} URLs enviadas a IndexNow (Bing, Copilot, ChatGPT Search, Yandex).`);
+      } else {
+        setIndexNowStatus(`⚠️ No se pudo completar el envío (${json?.error || res.status}).`);
+      }
+    } catch {
+      setIndexNowStatus("⚠️ Error de red al enviar IndexNow.");
+    } finally {
+      setIndexNowLoading(false);
     }
   }
 
@@ -129,8 +153,23 @@ export default function AdminSeoPage() {
           >
             <ShieldCheck size={14} /> Ver Robots.txt <ExternalLink size={12} />
           </a>
+          <button
+            type="button"
+            onClick={handleBulkIndexNow}
+            disabled={indexNowLoading}
+            className="bg-[#FF97A4] hover:bg-[#ff7f90] disabled:opacity-60 text-stone-950 px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+          >
+            <Sparkles size={14} />
+            {indexNowLoading ? "Enviando..." : "Enviar IndexNow (Todas las URLs)"}
+          </button>
         </div>
       </div>
+
+      {indexNowStatus && (
+        <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-800 dark:text-emerald-200">
+          {indexNowStatus}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

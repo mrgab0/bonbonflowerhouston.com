@@ -70,12 +70,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     postRoutes = (posts || [])
       .filter((p: any) => p?.slug)
-      .map((post: any) => ({
-        url: `${SITE_URL}/nosotros/${post.slug}`,
-        lastModified: post.updatedAt ? new Date(post.updatedAt) : now,
-        changeFrequency: "monthly" as const,
-        priority: 0.65,
-      }));
+      .flatMap((post: any) => {
+        const lastModified = post.updatedAt ? new Date(post.updatedAt) : now;
+        return [
+          {
+            url: `${SITE_URL}/nosotros/${post.slug}`,
+            lastModified,
+            changeFrequency: "monthly" as const,
+            priority: 0.65,
+          },
+          {
+            url: `${SITE_URL}/es/nosotros/${post.slug}`,
+            lastModified,
+            changeFrequency: "monthly" as const,
+            priority: 0.6,
+          },
+        ];
+      });
   } catch (error) {
     console.error("Error al generar sitemap dinámico desde MongoDB:", error);
   }
