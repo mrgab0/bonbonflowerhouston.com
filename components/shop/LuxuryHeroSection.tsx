@@ -14,7 +14,9 @@ export const LuxuryHeroSection: React.FC<LuxuryHeroSectionProps> = ({ siteConfig
   const logoUrl = siteConfig?.logoUrl || "https://bonbonflowershouston.com/logo.png";
   const prefix = locale === "en" ? "/en" : "";
   const catalogUrl = `${prefix}/productos`;
-  const whatsappUrl = "https://wa.me/13467392730?text=Hola!%20Quisiera%20pedir%20flores%20en%20Houston.";
+  const whatsappUrl = locale === "es"
+    ? "https://wa.me/13467392730?text=Hola!%20Quisiera%20pedir%20flores%20en%20Houston."
+    : "https://wa.me/13467392730?text=Hello!%20I%20would%20like%20to%20order%20flowers%20in%20Houston.";
 
   const fallbackProduct = {
     name: "Anniversary Romance Haute Floral Collection Houston",

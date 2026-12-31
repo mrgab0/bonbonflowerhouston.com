@@ -91,6 +91,11 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
     console.warn("Aviso: No se pudo conectar a la base de datos durante el pre-renderizado estático de [locale]/page. Usando valores seguros.", err);
   }
 
+  const isEs = locale === "es";
+  const homeWhatsappUrl = isEs
+    ? "https://wa.me/13467392730?text=Hola!%20Quisiera%20pedir%20flores%20en%20Houston."
+    : "https://wa.me/13467392730?text=Hello!%20I%20would%20like%20to%20order%20flowers%20in%20Houston.";
+
   return (
     <main className="min-h-screen bg-white dark:bg-[#0B0C10] text-stone-800 dark:text-gray-100 transition-colors duration-300 relative overflow-x-hidden">
       {/* Cabecera, Navegación, Hero 2-Columnas y 5 Categorías Circulares Stitch 1:1 */}
@@ -113,25 +118,33 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
       {/* Banner de Entregas y Zonas de Cobertura en Houston (River Oaks, Galleria, Katy, Woodlands) */}
       <HoustonDeliveryBanner
         phone="(346) 739-2730"
-        whatsappUrl="https://wa.me/13467392730?text=Hola!%20Quisiera%20pedir%20flores%20en%20Houston."
+        whatsappUrl={homeWhatsappUrl}
       />
 
       {/* Sección de Ubicación y Cobertura en Houston (Mapa estilizado y tarjeta flotante) */}
       <StoreLocationSection
         phone="(346) 739-2730"
         email="contacto@bonbonflowershouston.com"
-        whatsappUrl="https://wa.me/13467392730?text=Hola!%20Quisiera%20pedir%20flores%20en%20Houston."
+        whatsappUrl={homeWhatsappUrl}
       />
 
       {/* Secciones de Reseñas y Feed de Instagram */}
       <SocialAndReviewsSection
         enableReviews={siteConfig?.enableReviewsSection !== false}
-        reviewsTitle={siteConfig?.reviewsTitle}
+        reviewsTitle={
+          isEs
+            ? siteConfig?.reviewsTitle
+            : "What Our Houston Customers Say ⭐⭐⭐⭐⭐"
+        }
         ratingScore={siteConfig?.reviewsRatingScore}
         countText={siteConfig?.reviewsCountText}
         trustpilotWidgetHtml={siteConfig?.trustpilotWidgetHtml}
         enableSocialFeed={siteConfig?.enableSocialFeed !== false}
-        socialTitle={siteConfig?.socialFeedTitle || "Síguenos en Instagram 📸"}
+        socialTitle={
+          isEs
+            ? siteConfig?.socialFeedTitle || "Síguenos en Instagram 📸"
+            : "Follow Us on Instagram 📸"
+        }
         embedHtml={siteConfig?.socialEmbedHtml}
         instagramUrl={siteConfig?.instagramUrl || "https://www.instagram.com/bonbonflowers__?stkn=MXBnc3hsbHVlM3psMQ=="}
       />
