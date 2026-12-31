@@ -113,8 +113,22 @@ export const ProductDetail = ({ product }: { product: any }) => {
     if (isSpanish) {
       return product.description || "";
     }
-    return product.description_en || translateProductDescription(product.description || "", false);
-  }, [isSpanish, product.description, product.description_en]);
+    if (product.description_en && product.description_en.trim()) {
+      return product.description_en;
+    }
+    const raw = (product.description || "").trim();
+    // Si la descripción de MongoDB es un párrafo largo en español no traducido, mostramos viñetas limpias en inglés
+    const looksSpanish = /\b(sorprende|celebra|este\s+exclusivo|este\s+deslumbrante|este\s+hermoso|este\s+encantador|florer[ií]a\s+en\s+houston|ideal\s+para|arregl[oa]\s+de|dise[ñn]o\s+exclusivo|obsequio|entrega\s+el\s+mismo)\b/i.test(raw);
+    if (looksSpanish) {
+      return [
+        `${product.name} — handcrafted fresh in our Spring Branch West boutique, Houston, TX.`,
+        `Features ${baseFlowerCount} hand-selected Ecuadorian fresh-cut flowers arranged by our master florists.`,
+        `Available for same-day delivery across Houston, TX (Express VIP 30–45 min, Priority 1h, Standard 3h, or Free Studio Pickup).`,
+        `Includes a complimentary custom printed gift card — personalize with chocolates, balloons, teddy bears, or a satin ribbon.`,
+      ].join("\n");
+    }
+    return translateProductDescription(raw, false);
+  }, [isSpanish, product.description, product.description_en, product.name, baseFlowerCount]);
 
   const descriptionBullets = useMemo(() => (
     effectiveDescription
@@ -138,7 +152,7 @@ export const ProductDetail = ({ product }: { product: any }) => {
       const added = newSelection[newSelection.length - 1];
       if (added && added.name) {
         startTransition(() => {
-          setLastAddonToast({ name: added.name || "Adicional", price: added.price || 0 });
+          setLastAddonToast({ name: added.name || (isSpanish ? "Adicional" : "Addon"), price: added.price || 0 });
         });
         setTimeout(() => {
           startTransition(() => {
@@ -224,7 +238,7 @@ export const ProductDetail = ({ product }: { product: any }) => {
                         activeImage === img ? "border-[#163422] ring-2 ring-[#163422]/30 scale-105" : "border-gray-200 dark:border-gray-700 opacity-70 hover:opacity-100"
                       }`}
                     >
-                      <img src={img} alt={`Vista ${idx + 1}`} className="w-full h-full object-cover" />
+                      <img src={img} alt={isSpanish ? `Vista ${idx + 1}` : `View ${idx + 1}`} className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>

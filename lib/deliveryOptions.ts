@@ -2,10 +2,10 @@ export interface DeliveryOption {
   id: string;
   title: string;
   description: string;
-  estimatedTimeMinutes: number; // Para calculo o orden
+  estimatedTimeMinutes: number; // For sorting/calculation
   estimatedTimeLabel: string;
-  extraPrice: number; // Obsoleto: siempre 0 (calculado exclusivamente por milla)
-  pricePerMile: number; // Costo por milla en $ USD
+  extraPrice: number; // Deprecated: always 0 (calculated exclusively per mile)
+  pricePerMile: number; // Cost per mile in $ USD
   badge?: string;
   iconName: string;
   isActive: boolean;
@@ -14,34 +14,34 @@ export interface DeliveryOption {
 export const DEFAULT_DELIVERY_OPTIONS: DeliveryOption[] = [
   {
     id: "vip_30min",
-    title: "Entrega Express VIP ⚡",
-    description: "Entrega prioritaria directa en menos de 30 a 45 minutos.",
+    title: "Express VIP Delivery ⚡",
+    description: "Direct priority hand delivery in 30 to 45 minutes.",
     estimatedTimeMinutes: 30,
-    estimatedTimeLabel: "30 - 45 Minutos",
+    estimatedTimeLabel: "30 - 45 Minutes",
     extraPrice: 0.00,
     pricePerMile: 3.00,
-    badge: "Ultra Rápido ⚡",
+    badge: "Ultra Fast ⚡",
     iconName: "Zap",
     isActive: true,
   },
   {
     id: "express_60min",
-    title: "Entrega Rápida Prioritaria 🚀",
-    description: "Despacho prioritario en 1 hora aproximadamente.",
+    title: "Priority Fast Delivery 🚀",
+    description: "Priority dispatch in approximately 1 hour.",
     estimatedTimeMinutes: 60,
-    estimatedTimeLabel: "1 Hora",
+    estimatedTimeLabel: "1 Hour",
     extraPrice: 0.00,
     pricePerMile: 2.00,
-    badge: "Recomendado 🔥",
+    badge: "Recommended 🔥",
     iconName: "Rocket",
     isActive: true,
   },
   {
     id: "standard_3h",
-    title: "Entrega Estándar 🚚",
-    description: "Envío regular garantizado en un rango de 3 horas.",
+    title: "Standard Delivery 🚚",
+    description: "Guaranteed regular delivery within a 3-hour window.",
     estimatedTimeMinutes: 180,
-    estimatedTimeLabel: "3 Horas",
+    estimatedTimeLabel: "3 Hours",
     extraPrice: 0.00,
     pricePerMile: 1.25,
     badge: "Popular",
@@ -50,50 +50,69 @@ export const DEFAULT_DELIVERY_OPTIONS: DeliveryOption[] = [
   },
   {
     id: "scheduled_morning",
-    title: "Entrega Programada (Mañana) ☀️",
-    description: "Entrega agendada en turno mañana (8:00 AM - 12:00 PM).",
+    title: "Scheduled Delivery (Morning) ☀️",
+    description: "Scheduled morning delivery window (8:00 AM - 12:00 PM).",
     estimatedTimeMinutes: 720,
-    estimatedTimeLabel: "Turno Mañana (8am - 12pm)",
+    estimatedTimeLabel: "Morning Window (8am - 12pm)",
     extraPrice: 0.00,
     pricePerMile: 1.00,
-    badge: "Económico 🌿",
+    badge: "Value 🌿",
     iconName: "Sun",
     isActive: true,
   },
   {
     id: "scheduled_afternoon",
-    title: "Entrega Programada (Tarde) 🌆",
-    description: "Entrega agendada en turno tarde (1:00 PM - 6:00 PM).",
+    title: "Scheduled Delivery (Afternoon) 🌆",
+    description: "Scheduled afternoon delivery window (1:00 PM - 6:00 PM).",
     estimatedTimeMinutes: 1080,
-    estimatedTimeLabel: "Turno Tarde (1pm - 6pm)",
+    estimatedTimeLabel: "Afternoon Window (1pm - 6pm)",
     extraPrice: 0.00,
     pricePerMile: 1.00,
-    badge: "Estándar Gratis",
+    badge: "Best Rate",
     iconName: "Clock",
     isActive: true,
   },
   {
     id: "night_surprise",
-    title: "Entrega Nocturna / Sorpresa 🌙",
-    description: "Despacho especial nocturno para sorpresas (8:00 PM - 10:00 PM).",
+    title: "Night / Surprise Delivery 🌙",
+    description: "Special late-evening surprise delivery (8:00 PM - 10:00 PM).",
     estimatedTimeMinutes: 1200,
-    estimatedTimeLabel: "Nocturno (8pm - 10pm)",
+    estimatedTimeLabel: "Night (8pm - 10pm)",
     extraPrice: 0.00,
     pricePerMile: 2.50,
-    badge: "Especial 🎁",
+    badge: "Special 🎁",
     iconName: "Moon",
     isActive: true,
   },
   {
     id: "pickup",
-    title: "Retiro en Tienda Boutique 🏬",
-    description: "Retira personalmente en nuestra sede boutique sin costo adicional.",
+    title: "Boutique Studio Pickup 🏬",
+    description: "Pick up in person at our studio (9546 Hammerly Blvd) with no delivery fee.",
     estimatedTimeMinutes: 0,
-    estimatedTimeLabel: "Retiro Inmediato",
+    estimatedTimeLabel: "Ready Same Day",
     extraPrice: 0.00,
     pricePerMile: 0.00,
-    badge: "Sin Costo de Envío",
+    badge: "Free Pickup",
     iconName: "Store",
     isActive: true,
   },
 ];
+
+const DELIVERY_BY_ID: Record<string, DeliveryOption> = Object.fromEntries(
+  DEFAULT_DELIVERY_OPTIONS.map((opt) => [opt.id, opt])
+);
+
+/**
+ * Normaliza opciones de envío provenientes de MongoDB al inglés para rutas por defecto.
+ */
+export function localizeDeliveryOptionEn(option: DeliveryOption): DeliveryOption {
+  const match = option?.id ? DELIVERY_BY_ID[option.id] : undefined;
+  if (!match) return option;
+  return {
+    ...option,
+    title: match.title,
+    description: match.description,
+    estimatedTimeLabel: match.estimatedTimeLabel,
+    badge: match.badge,
+  };
+}

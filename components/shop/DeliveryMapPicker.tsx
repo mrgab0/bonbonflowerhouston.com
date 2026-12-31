@@ -308,7 +308,7 @@ export function DeliveryMapPicker({
         .setLngLat([lng, lat])
         .setPopup(
           new window.mapboxgl.Popup({ offset: 25 }).setHTML(
-            "<div style='font-family:sans-serif;font-size:11px;font-weight:bold;color:#B0004A;'>📍 Lugar de Entrega<br><span style='font-size:10px;color:#666;'>Arrastra para ajustar portón o entrada</span></div>"
+            "<div style='font-family:sans-serif;font-size:11px;font-weight:bold;color:#B0004A;'>📍 Delivery Pin<br><span style='font-size:10px;color:#666;'>Drag to adjust gate or entrance</span></div>"
           )
         )
         .addTo(map);
@@ -601,7 +601,7 @@ export function DeliveryMapPicker({
       {/* Cabecera del Módulo */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-3 border-gray-200 dark:border-gray-800">
         <label className="text-xs font-extrabold uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-1.5">
-          <MapPin size={16} className="text-[#FF97A4]" /> Dirección y Ubicación Satelital para Entrega
+          <MapPin size={16} className="text-[#FF97A4]" /> Delivery Address &amp; Map Location
         </label>
 
         <button
@@ -611,7 +611,7 @@ export function DeliveryMapPicker({
           className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1.5 cursor-pointer"
         >
           <Navigation size={13} />
-          {searching ? "Detectando GPS..." : "Usar Mi Ubicación Actual"}
+          {searching ? "Detecting GPS..." : "Use My Current Location"}
         </button>
       </div>
 
@@ -635,7 +635,7 @@ export function DeliveryMapPicker({
                 handleForwardGeocode();
               }
             }}
-            placeholder="Ej: 5085 Westheimer Rd, Houston, TX 77056 o The Galleria"
+            placeholder="e.g. 5085 Westheimer Rd, Houston, TX 77056 or The Galleria"
             className="w-full p-3.5 pr-28 border border-gray-300 dark:border-gray-700 rounded-2xl text-sm font-semibold text-gray-900 dark:text-white bg-white dark:bg-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#FF97A4] shadow-sm"
             required
             autoComplete="off"
@@ -651,7 +651,7 @@ export function DeliveryMapPicker({
                   setShowSuggestions(false);
                 }}
                 className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                title="Limpiar"
+                title="Clear"
               >
                 <X size={14} />
               </button>
@@ -665,12 +665,12 @@ export function DeliveryMapPicker({
               {searching ? (
                 <>
                   <Loader2 size={13} className="animate-spin text-[#FF97A4]" />
-                  <span>Buscando</span>
+                  <span>Searching</span>
                 </>
               ) : (
                 <>
                   <Search size={13} />
-                  <span>Ubicar</span>
+                  <span>Locate</span>
                 </>
               )}
             </button>
@@ -682,7 +682,7 @@ export function DeliveryMapPicker({
           <div className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-2xl overflow-hidden divide-y divide-gray-100 dark:divide-gray-800">
             <div className="p-2 bg-gray-50 dark:bg-gray-800/60 flex items-center justify-between text-[10px] font-bold text-gray-500 uppercase tracking-wider px-3">
               <span className="flex items-center gap-1">
-                <Sparkles size={11} className="text-[#FF97A4]" /> Sugerencias de Houston & TX
+                <Sparkles size={11} className="text-[#FF97A4]" /> Houston &amp; TX Address Suggestions
               </span>
               <span>Mapbox Places</span>
             </div>
@@ -708,7 +708,7 @@ export function DeliveryMapPicker({
                           {item.text}
                         </span>
                         <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500">
-                          {isPoi ? "Lugar / Negocio" : isPostcode ? "Código Postal" : "Dirección"}
+                          {isPoi ? "Place / Business" : isPostcode ? "ZIP Code" : "Address"}
                         </span>
                       </div>
                       <p className="text-[11px] text-gray-500 dark:text-gray-400 truncate">
@@ -726,16 +726,16 @@ export function DeliveryMapPicker({
         {geocodedSuccess && (
           <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200 dark:border-emerald-900/50 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 flex flex-wrap items-center justify-between gap-2 shadow-sm animate-in fade-in">
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={15} className="text-emerald-600" /> Destino verificado en mapa de Houston
+              <CheckCircle2 size={15} className="text-emerald-600" /> Destination verified on Houston map
             </span>
             <div className="flex items-center gap-2">
               {driveTimeMin > 0 && (
                 <span className="bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 px-2.5 py-0.5 rounded-full text-[10px] flex items-center gap-1">
-                  <Clock size={11} /> ~{driveTimeMin} min de viaje
+                  <Clock size={11} /> ~{driveTimeMin} min drive
                 </span>
               )}
               <span className="bg-emerald-600 text-white px-2.5 py-0.5 rounded-full text-[10px] shadow-sm">
-                📍 {distanceMiles} Millas en carretera
+                📍 {distanceMiles} miles driving
               </span>
             </div>
           </div>
@@ -764,7 +764,7 @@ export function DeliveryMapPicker({
               />
               <div className="relative z-10 bg-white/90 dark:bg-black/80 px-4 py-2.5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg flex items-center gap-2 text-xs font-bold text-gray-800 dark:text-white">
                 <Loader2 size={15} className="animate-spin text-[#FF97A4]" />
-                <span>Cargando mapa satelital de alta resolución...</span>
+                <span>Loading high-resolution delivery map...</span>
               </div>
             </div>
           )}
@@ -775,8 +775,8 @@ export function DeliveryMapPicker({
               <Compass size={13} className="text-[#FF97A4]" />
               <span>
                 {distanceMiles > 0
-                  ? `📍 ${distanceMiles} Mi (Ruta vehicular Mapbox)`
-                  : "📍 Escribe la dirección para calcular millas"}
+                  ? `📍 ${distanceMiles} mi (Mapbox driving route)`
+                  : "📍 Enter address to calculate miles"}
               </span>
             </div>
           </div>
@@ -784,10 +784,10 @@ export function DeliveryMapPicker({
           {/* Leyenda de pines en la esquina inferior */}
           <div className="absolute bottom-3 left-3 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-md flex items-center gap-3 text-[10px] font-bold text-gray-700 dark:text-gray-300 pointer-events-none">
             <span className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#163422] border border-[#C5A059]"></span> Boutique Matriz
+              <span className="w-2.5 h-2.5 rounded-full bg-[#163422] border border-[#C5A059]"></span> Studio Hub
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF97A4]"></span> Destino (Arrastrable)
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FF97A4]"></span> Destination (Draggable)
             </span>
           </div>
         </div>
@@ -796,7 +796,7 @@ export function DeliveryMapPicker({
         <div className="flex items-start gap-2 p-2.5 bg-pink-50/50 dark:bg-pink-950/20 rounded-xl border border-pink-100 dark:border-pink-900/30 text-[11px] font-medium text-gray-700 dark:text-gray-300">
           <span className="text-[#FF97A4] font-bold text-sm">💡</span>
           <div>
-            <strong className="text-gray-900 dark:text-white">Pin de Alta Precisión:</strong> Puedes arrastrar libremente el marcador rosa en el mapa para ubicar la caseta de acceso, entrada principal del hospital o portón de condominios.
+            <strong className="text-gray-900 dark:text-white">Precision Pin:</strong> Drag the pink pin on the map to adjust the exact gate, hospital entrance, or apartment building.
           </div>
         </div>
       </div>

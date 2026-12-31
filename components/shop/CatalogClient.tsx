@@ -280,6 +280,17 @@ export function CatalogClient({
               {categories.map((cat) => {
                 const count = combinedItems.filter((i) => i.displayCategory === cat).length;
                 const isSelected = selectedCategory === cat;
+                const displayLabel = isSpanish
+                  ? cat
+                  : cat
+                      .replace(/^Adicional:\s*/i, "Addon: ")
+                      .replace(/^Adicionales$/i, "Addons")
+                      .replace(/^Flores$/i, "Flowers")
+                      .replace(/Chocolates & Dulces/gi, "Chocolates & Sweets")
+                      .replace(/Globos con Helio/gi, "Helium Balloons")
+                      .replace(/Peluches/gi, "Teddy Bears")
+                      .replace(/Coronas & Joyería/gi, "Crowns & Jewelry")
+                      .replace(/Personalización & Lazos/gi, "Custom Ribbons & Cards");
 
                 return (
                   <button
@@ -291,7 +302,7 @@ export function CatalogClient({
                         : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
                     }`}
                   >
-                    {cat} ({count})
+                    {displayLabel} ({count})
                   </button>
                 );
               })}

@@ -35,12 +35,10 @@ export function CheckoutConfirmationClient({
   }, [order?.paymentRef]);
 
   useEffect(() => {
-    if (locale === "en") {
-      setLang("en");
-    } else if (locale === "es") {
+    if (locale === "es") {
       setLang("es");
     } else {
-      setLang(getClientPreferredLanguage());
+      setLang("en");
     }
   }, [locale]);
 

@@ -5,11 +5,11 @@ import { usePathname } from 'next/navigation';
 
 export const CookieConsent = () => {
   const pathname = usePathname();
+  const isSpanish = pathname?.startsWith("/es");
   const [showConsent, setShowConsent] = useState(false);
 
   useEffect(() => {
     if (pathname?.startsWith("/admin")) return;
-    // Verificamos si el usuario ya ha aceptado las cookies
     const consent = localStorage.getItem('cookieConsent');
     if (!consent) {
       setShowConsent(true);
@@ -27,17 +27,17 @@ export const CookieConsent = () => {
     <div className="fixed bottom-0 left-0 right-0 z-[100] bg-[#1A1C1C] text-white p-6 shadow-2xl border-t border-gray-800">
       <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <p className="text-sm text-gray-300">
-          Utilizamos cookies para mejorar su experiencia de boutique digital y gestionar su sesión. 
-          Al continuar navegando, acepta nuestra política de privacidad.
+          {isSpanish
+            ? "Utilizamos cookies para mejorar su experiencia de boutique digital y gestionar su sesión. Al continuar navegando, acepta nuestra política de privacidad."
+            : "We use cookies to enhance your boutique experience and manage your cart session. By continuing to browse, you accept our privacy policy."}
         </p>
         <button
           onClick={acceptCookies}
           className="relative bg-[#163422] hover:bg-[#1B2E22] text-white px-8 py-3 rounded-full font-bold text-sm transition-all whitespace-nowrap shadow-lg border border-[#D4AF37]/40"
         >
-          Aceptar Cookies
+          {isSpanish ? "Aceptar Cookies" : "Accept Cookies"}
         </button>
       </div>
     </div>
   );
 };
-

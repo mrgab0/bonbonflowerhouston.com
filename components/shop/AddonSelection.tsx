@@ -177,7 +177,7 @@ export const AddonSelection = React.memo(({ addons, onSelectionChange }: AddonSe
         <div className="relative aspect-square w-full bg-gray-50 dark:bg-gray-900/60 overflow-hidden">
           <img
             src={optimizeImageUrl(addon.image)}
-            alt={addon.name || "Adicional"}
+            alt={addon.name || (isSpanish ? "Adicional" : "Addon")}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
 

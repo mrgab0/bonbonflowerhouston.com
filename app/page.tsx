@@ -100,12 +100,12 @@ export default async function Home() {
       {/* Secciones de Reseñas y Feed de Instagram */}
       <SocialAndReviewsSection
         enableReviews={siteConfig?.enableReviewsSection !== false}
-        reviewsTitle={siteConfig?.reviewsTitle}
+        reviewsTitle="What Our Houston Customers Say ⭐⭐⭐⭐⭐"
         ratingScore={siteConfig?.reviewsRatingScore}
         countText={siteConfig?.reviewsCountText}
         trustpilotWidgetHtml={siteConfig?.trustpilotWidgetHtml}
         enableSocialFeed={siteConfig?.enableSocialFeed !== false}
-        socialTitle={siteConfig?.socialFeedTitle || "Síguenos en Instagram 📸"}
+        socialTitle="Follow Us on Instagram 📸"
         embedHtml={siteConfig?.socialEmbedHtml}
         instagramUrl={siteConfig?.instagramUrl || "https://www.instagram.com/bonbonflowers__?stkn=MXBnc3hsbHVlM3psMQ=="}
       />
