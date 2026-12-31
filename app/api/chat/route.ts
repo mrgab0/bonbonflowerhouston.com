@@ -31,8 +31,8 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     clientContext = body?.clientContext;
-    const { messages, locale = 'es' } = body;
-    const isEn = locale === 'en';
+    const { messages, locale = 'en' } = body;
+    const isEn = locale !== 'es';
 
     // Protección de tasa (Rate Limiting)
     const clientIp =
@@ -94,16 +94,30 @@ export async function POST(req: Request) {
     )?.trim();
 
     const productCatalogSummary = (products && products.length > 0)
-      ? products.map((p: any) => `- "${p.name}" ($${p.price} USD) | Enlace: /productos/${p.slug} | Categoría: ${p.category || 'General'}`).join('\n')
+      ? products
+          .map((p: any) =>
+            isEn
+              ? `- "${p.name}" ($${p.price} USD) | Link: /productos/${p.slug} | Category: ${p.category || 'General'}`
+              : `- "${p.name}" ($${p.price} USD) | Enlace: /es/productos/${p.slug} | Categoría: ${p.category || 'General'}`
+          )
+          .join('\n')
       : (isEn ? "There are currently no products listed in the online catalog." : "No hay productos listados actualmente en el catálogo online.");
 
     const deliveryOptionsSummary = (deliveryRes?.data && deliveryRes.data.length > 0)
-      ? deliveryRes.data.map((d: any) => `- ${d.title}: $${d.pricePerMile}/milla (${d.estimatedTimeLabel})`).join('\n')
-      : "- Same-Day Delivery across Houston, TX and metropolitan areas.";
+      ? deliveryRes.data
+          .map((d: any) =>
+            isEn
+              ? `- ${d.title}: $${d.pricePerMile}/mile (${d.estimatedTimeLabel})`
+              : `- ${d.title}: $${d.pricePerMile}/milla (${d.estimatedTimeLabel})`
+          )
+          .join('\n')
+      : (isEn
+          ? "- Same-Day Delivery across Houston, TX and metropolitan areas."
+          : "- Entrega el mismo día en Houston, TX y áreas metropolitanas.");
 
     const whatsappPhone = "+1 346 739 2730";
     const whatsappUrl = "https://wa.me/13467392730";
-    const storeAddress = siteConfig?.businessAddress || "Houston, TX";
+    const storeAddress = siteConfig?.businessAddress || "9546 Hammerly Boulevard, Houston, TX 77080";
 
     // 2. Definir instrucciones de sistema precisas según idioma y rol (Tienda vs Admin Co-Pilot)
     const adminSystemPrompt = `Eres "Flor Co-Pilot", el copiloto inteligente de inteligencia artificial para la administración de "Bonbon Flowers Houston" (bonbonflowershouston.com).
@@ -169,6 +183,7 @@ Available Flower Catalog:
 ${productCatalogSummary}
 
 Conversational Guidelines (STRICT):
+0. STRICT LANGUAGE RULE: You are on the ENGLISH storefront. ALWAYS reply in English unless the customer explicitly writes to you in Spanish. Never switch to Spanish on your own, even if a product name or category happens to contain Spanish words.
 1. Be concise, warm, natural, and human. Write like a real person messaging on WhatsApp (1 to 2 short sentences per turn, maximum 3).
 2. If the customer asks how to contact via email, form, or message, warmly point them to the [Contact Page](/contacto) and offer [📲 WhatsApp](${whatsappUrl}) for instant replies.
 3. If the customer asks about order status or tracking, guide them to [Track My Order](/rastreo) with their Order ID or phone number.
@@ -396,7 +411,7 @@ Reglas estrictas de conversación humana y corta:
       }, { status: 200 });
     }
     return NextResponse.json({
-      text: "🌸 Con mucho gusto te ayudamos / We're happy to help. Puedes explorar nuestros ramos en el [Catálogo de Flores / Catalog](/productos) o escribirnos directo a [📲 WhatsApp (+1 346 739 2730)](https://wa.me/13467392730) para atenderte en tiempo real."
+      text: "🌸 We're happy to help! You can browse our bouquets in the [Flower Catalog](/productos) or message us directly on [📲 WhatsApp (+1 346 739 2730)](https://wa.me/13467392730) for real-time assistance."
     }, { status: 200 });
   }
 }

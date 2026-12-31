@@ -76,6 +76,20 @@ export function LeadCaptureFloatingWidget() {
     }
   };
 
+  // Fallback a inglés cuando el título/subtítulo guardado en MongoDB está en español por defecto
+  const looksSpanish = (val?: string) =>
+    Boolean(val && /[áéíóúñ¡¿]|\b(recibe|primera|compra|regalo|exclusiv[oa]|descuento|flores|suscr[ií]bete|obten|c[oó]digo|pedido|houston hoy)\b/i.test(val));
+
+  const displayTitle =
+    !isSpanish && (!config.leadCaptureTitle || looksSpanish(config.leadCaptureTitle))
+      ? "Get 10% Off Your First Order"
+      : config.leadCaptureTitle;
+
+  const displaySubtitle =
+    !isSpanish && (!config.leadCaptureSubtitle || looksSpanish(config.leadCaptureSubtitle))
+      ? "Exclusive welcome offer for Houston shoppers with same-day delivery."
+      : config.leadCaptureSubtitle;
+
   // ---------------------------------------------------------------------------
   // TEMPLATE 1: CHAMPAGNE LUXURY PILL (Discreta en Esquina Inferior Izquierda)
   // ---------------------------------------------------------------------------
@@ -123,10 +137,10 @@ export function LeadCaptureFloatingWidget() {
               </div>
               <div>
                 <h4 className="font-serif font-black text-sm text-[#E6C98B]">
-                  {config.leadCaptureTitle}
+                  {displayTitle}
                 </h4>
                 <p className="text-[11px] text-[#E6F7F0]/80 mt-0.5">
-                  {config.leadCaptureSubtitle}
+                  {displaySubtitle}
                 </p>
               </div>
             </div>
@@ -202,10 +216,10 @@ export function LeadCaptureFloatingWidget() {
               {isSpanish ? "Club Exclusivo • Houston" : "Exclusive Club • Houston"}
             </span>
             <h3 className="font-serif font-black text-xl text-[#FFFFFF]">
-              {config.leadCaptureTitle}
+              {displayTitle}
             </h3>
             <p className="text-xs text-stone-300 mt-1 max-w-xs mx-auto">
-              {config.leadCaptureSubtitle}
+              {displaySubtitle}
             </p>
           </div>
 
@@ -262,8 +276,8 @@ export function LeadCaptureFloatingWidget() {
         </button>
       </div>
 
-      <h5 className="font-bold text-xs leading-snug">{config.leadCaptureTitle}</h5>
-      <p className="text-[11px] text-gray-500 dark:text-gray-400">{config.leadCaptureSubtitle}</p>
+      <h5 className="font-bold text-xs leading-snug">{displayTitle}</h5>
+      <p className="text-[11px] text-gray-500 dark:text-gray-400">{displaySubtitle}</p>
 
       {successCoupon ? (
         <div className="p-3 bg-stone-50 dark:bg-stone-900 rounded-xl text-center space-y-1.5 border border-gray-200 dark:border-gray-700">

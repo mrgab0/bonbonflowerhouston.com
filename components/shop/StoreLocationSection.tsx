@@ -13,7 +13,7 @@ interface StoreLocationSectionProps {
 export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({
   phone = "(346) 739-2730",
   email = "contacto@bonbonflowershouston.com",
-  whatsappUrl = "https://wa.me/13467392730?text=Hola!%20Quisiera%20información%20sobre%20sus%20flores%20en%20Houston."
+  whatsappUrl = "https://wa.me/13467392730?text=Hello!%20I%20would%20like%20information%20about%20your%20flowers%20in%20Houston."
 }) => {
   const pathname = usePathname();
   const isSpanish = pathname?.startsWith("/es");
@@ -24,7 +24,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({
       {/* 1. Contenedor del Mapa: en móvil va primero (arriba) con altura fija; en desktop es absoluto llenando toda la sección */}
       <div className="relative w-full h-[320px] sm:h-[380px] md:h-full md:absolute md:inset-0 overflow-hidden">
         <iframe
-          title="Ubicación Bonbon Flowers Houston - 9546 Hammerly Boulevard"
+          title={isSpanish ? "Ubicación Bonbon Flowers Houston - 9546 Hammerly Boulevard" : "Bonbon Flowers Houston Location - 9546 Hammerly Boulevard"}
           src="https://www.openstreetmap.org/export/embed.html?bbox=-95.548%2C29.802%2C-95.518%2C29.819&amp;layer=mapnik&amp;marker=29.8105%2C-95.5323"
           className="w-full h-full border-0 filter contrast-[1.05] brightness-[0.98] dark:invert dark:hue-rotate-180 dark:contrast-125"
           loading="lazy"

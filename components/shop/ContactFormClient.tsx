@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { ShopHeader } from "@/components/shop/ShopHeader";
 import { Footer } from "@/components/shop/Footer";
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, MessageCircle, Loader2, Sparkles } from "lucide-react";
@@ -8,6 +9,8 @@ import { sendContactEmail } from "@/lib/actions/contact";
 import { WhatsAppButton } from "@/components/shop/WhatsAppButton";
 
 export function ContactFormClient() {
+  const pathname = usePathname();
+  const isEs = Boolean(pathname?.startsWith("/es"));
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
@@ -44,7 +47,9 @@ export function ContactFormClient() {
   };
 
   const whatsappUrl = `https://wa.me/13467392730?text=${encodeURIComponent(
-    `¡Hola! 🌸 Soy ${formData.name || "un cliente"}. ${formData.message || "Quisiera información sobre sus arreglos florales."}`
+    isEs
+      ? `¡Hola! 🌸 Soy ${formData.name || "un cliente"}. ${formData.message || "Quisiera información sobre sus arreglos florales."}`
+      : `Hello! 🌸 I'm ${formData.name || "a customer"}. ${formData.message || "I would like information about your floral arrangements."}`
   )}`;
 
   return (
@@ -57,13 +62,15 @@ export function ContactFormClient() {
           {/* Header de la Página */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <span className="text-[#163422] dark:text-[#E6C98B] text-xs font-black uppercase tracking-[0.25em] bg-stone-100 dark:bg-stone-900 px-4 py-1.5 rounded-full border border-[#163422]/20 dark:border-[#E6C98B]/30 inline-block shadow-sm">
-              🌸 Atención & Asesoría Personalizada
+              {isEs ? "🌸 Atención & Asesoría Personalizada" : "🌸 Personalized Floral Assistance"}
             </span>
             <h1 className="text-4xl md:text-5xl font-serif font-black text-[#1A1C1C] dark:text-white tracking-tight">
-              Ponte en Contacto con Nosotros
+              {isEs ? "Ponte en Contacto con Nosotros" : "Get in Touch With Us"}
             </h1>
             <p className="text-gray-500 dark:text-stone-300 text-sm md:text-base font-medium leading-relaxed">
-              ¿Tienes alguna consulta sobre tu pedido, un diseño floral personalizado o una fecha especial? Estamos para ayudarte.
+              {isEs
+                ? "¿Tienes alguna consulta sobre tu pedido, un diseño floral personalizado o una fecha especial? Estamos para ayudarte."
+                : "Have a question about your order, a custom floral arrangement, or a special date? We are here to help."}
             </p>
           </div>
 
@@ -76,7 +83,7 @@ export function ContactFormClient() {
               <div className="space-y-6">
                 <div>
                   <span className="text-[#FF97A4] text-[10px] font-black uppercase tracking-widest block mb-1">Bonbon Flowers Houston</span>
-                  <h2 className="text-2xl font-serif font-bold">Información Boutique</h2>
+                  <h2 className="text-2xl font-serif font-bold">{isEs ? "Información Boutique" : "Boutique Information"}</h2>
                 </div>
 
                 <div className="space-y-5 text-sm">
@@ -85,8 +92,8 @@ export function ContactFormClient() {
                       <MapPin size={20} />
                     </div>
                     <div>
-                      <strong className="block text-white text-xs uppercase tracking-wider font-bold">Dirección Boutique</strong>
-                      <span className="text-gray-300 font-medium">Houston, TX</span>
+                      <strong className="block text-white text-xs uppercase tracking-wider font-bold">{isEs ? "Dirección Boutique" : "Boutique Address"}</strong>
+                      <span className="text-gray-300 font-medium">9546 Hammerly Boulevard, Houston, TX 77080</span>
                     </div>
                   </div>
 
@@ -95,7 +102,7 @@ export function ContactFormClient() {
                       <Phone size={20} />
                     </div>
                     <div>
-                      <strong className="block text-white text-xs uppercase tracking-wider font-bold">Atención Directa / WhatsApp</strong>
+                      <strong className="block text-white text-xs uppercase tracking-wider font-bold">{isEs ? "Atención Directa / WhatsApp" : "Direct Line / WhatsApp"}</strong>
                       <a href="https://wa.me/13467392730" target="_blank" rel="noreferrer" className="text-[#FF97A4] hover:underline font-bold">
                         +1 (346) 739-2730
                       </a>
@@ -107,7 +114,7 @@ export function ContactFormClient() {
                       <Mail size={20} />
                     </div>
                     <div>
-                      <strong className="block text-white text-xs uppercase tracking-wider font-bold">Correo Electrónico</strong>
+                      <strong className="block text-white text-xs uppercase tracking-wider font-bold">{isEs ? "Correo Electrónico" : "Email Address"}</strong>
                       <a href="mailto:contacto@bonbonflowershouston.com" className="text-gray-300 hover:text-[#FF97A4] font-medium transition-colors">
                         contacto@bonbonflowershouston.com
                       </a>
@@ -119,8 +126,10 @@ export function ContactFormClient() {
                       <Clock size={20} />
                     </div>
                     <div>
-                      <strong className="block text-white text-xs uppercase tracking-wider font-bold">Horarios de Atención</strong>
-                      <span className="text-gray-300 font-medium">Lunes a Sábado: 8:00 AM - 7:00 PM</span>
+                      <strong className="block text-white text-xs uppercase tracking-wider font-bold">{isEs ? "Horarios de Atención" : "Business Hours"}</strong>
+                      <span className="text-gray-300 font-medium">
+                        {isEs ? "Lunes a Sábado: 8:00 AM - 7:00 PM" : "Monday to Saturday: 8:00 AM - 7:00 PM"}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -128,13 +137,15 @@ export function ContactFormClient() {
 
               <div className="pt-6 border-t border-gray-800">
                 <a
-                  href="https://wa.me/13467392730?text=¡Hola!%20🌸%20Quisiera%20asesoría%20para%20un%20arreglo%20floral."
+                  href={isEs
+                    ? "https://wa.me/13467392730?text=¡Hola!%20🌸%20Quisiera%20asesoría%20para%20un%20arreglo%20floral."
+                    : "https://wa.me/13467392730?text=Hello!%20🌸%20I%20would%20like%20assistance%20with%20a%20floral%20arrangement."}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-[#FF97A4] hover:bg-[#B0004A] text-white py-3.5 rounded-2xl font-bold text-xs transition-all shadow-md flex items-center justify-center gap-2"
                 >
                   <MessageCircle size={18} />
-                  <span>Chatear por WhatsApp en Vivo</span>
+                  <span>{isEs ? "Chatear por WhatsApp en Vivo" : "Chat Live on WhatsApp"}</span>
                 </a>
               </div>
             </div>
@@ -149,8 +160,14 @@ export function ContactFormClient() {
                     ✓
                   </div>
                   <div>
-                    <strong className="text-sm font-extrabold block text-emerald-900 dark:text-emerald-100">¡Se envió tu mensaje, gracias!</strong>
-                    <span className="text-xs text-emerald-700 dark:text-emerald-300 font-medium">Hemos enviado una copia a nuestro equipo y te responderemos de inmediato.</span>
+                    <strong className="text-sm font-extrabold block text-emerald-900 dark:text-emerald-100">
+                      {isEs ? "¡Se envió tu mensaje, gracias!" : "Your message has been sent, thank you!"}
+                    </strong>
+                    <span className="text-xs text-emerald-700 dark:text-emerald-300 font-medium">
+                      {isEs
+                        ? "Hemos enviado una copia a nuestro equipo y te responderemos de inmediato."
+                        : "We have sent a copy to our team and will get back to you promptly."}
+                    </span>
                   </div>
                 </div>
               )}
@@ -160,9 +177,13 @@ export function ContactFormClient() {
                   <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto shadow-sm">
                     <CheckCircle2 size={36} />
                   </div>
-                  <h2 className="text-2xl font-bold text-[#1A1C1C] dark:text-white">¡Gracias por escribirnos!</h2>
+                  <h2 className="text-2xl font-bold text-[#1A1C1C] dark:text-white">
+                    {isEs ? "¡Gracias por escribirnos!" : "Thank You for Reaching Out!"}
+                  </h2>
                   <p className="text-gray-500 dark:text-stone-300 text-sm font-medium leading-relaxed">
-                    Tu mensaje ha sido enviado exitosamente a nuestro equipo. Si deseas atención inmediata, puedes chatear directo con nosotros por WhatsApp.
+                    {isEs
+                      ? "Tu mensaje ha sido enviado exitosamente a nuestro equipo. Si deseas atención inmediata, puedes chatear directo con nosotros por WhatsApp."
+                      : "Your message has been sent to our team. For immediate assistance, you can also chat with us directly on WhatsApp."}
                   </p>
                   
                   <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
@@ -173,7 +194,7 @@ export function ContactFormClient() {
                       className="bg-[#FF97A4] hover:bg-[#B0004A] text-white px-7 py-3.5 rounded-full font-bold text-xs transition-all shadow-md flex items-center justify-center gap-2"
                     >
                       <MessageCircle size={16} />
-                      <span>Continuar por WhatsApp</span>
+                      <span>{isEs ? "Continuar por WhatsApp" : "Continue on WhatsApp"}</span>
                     </a>
                     <button
                       onClick={() => {
@@ -183,45 +204,57 @@ export function ContactFormClient() {
                       }}
                       className="bg-gray-100 dark:bg-stone-800 text-gray-700 dark:text-stone-200 px-6 py-3.5 rounded-full font-bold text-xs hover:bg-gray-200 dark:hover:bg-stone-700 transition-all"
                     >
-                      Enviar otro mensaje
+                      {isEs ? "Enviar otro mensaje" : "Send Another Message"}
                     </button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <h2 className="text-xl font-bold text-[#1A1C1C] dark:text-white">Envíanos un Mensaje</h2>
-                    <p className="text-xs text-gray-400 dark:text-stone-400 font-medium">Completa los campos a continuación y nos pondremos en contacto contigo.</p>
+                    <h2 className="text-xl font-bold text-[#1A1C1C] dark:text-white">
+                      {isEs ? "Envíanos un Mensaje" : "Send Us a Message"}
+                    </h2>
+                    <p className="text-xs text-gray-400 dark:text-stone-400 font-medium">
+                      {isEs
+                        ? "Completa los campos a continuación y nos pondremos en contacto contigo."
+                        : "Fill out the fields below and our floral team will get back to you."}
+                    </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-700 dark:text-stone-300 block">Nombre Completo *</label>
+                      <label className="text-xs font-bold text-gray-700 dark:text-stone-300 block">
+                        {isEs ? "Nombre Completo *" : "Full Name *"}
+                      </label>
                       <input
                         type="text"
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="Ej: Maria González"
+                        placeholder={isEs ? "Ej: Maria González" : "e.g. Sarah Johnson"}
                         className="w-full p-3.5 border border-gray-200 dark:border-stone-700 rounded-2xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FF97A4] bg-gray-50/50 dark:bg-stone-900 text-stone-900 dark:text-white placeholder:dark:text-stone-500"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-700 dark:text-stone-300 block">Correo Electrónico *</label>
+                      <label className="text-xs font-bold text-gray-700 dark:text-stone-300 block">
+                        {isEs ? "Correo Electrónico *" : "Email Address *"}
+                      </label>
                       <input
                         type="email"
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="maria@ejemplo.com"
+                        placeholder={isEs ? "maria@ejemplo.com" : "sarah@example.com"}
                         className="w-full p-3.5 border border-gray-200 dark:border-stone-700 rounded-2xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FF97A4] bg-gray-50/50 dark:bg-stone-900 text-stone-900 dark:text-white placeholder:dark:text-stone-500"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-gray-700 dark:text-stone-300 block">Teléfono / WhatsApp (Opcional)</label>
+                    <label className="text-xs font-bold text-gray-700 dark:text-stone-300 block">
+                      {isEs ? "Teléfono / WhatsApp (Opcional)" : "Phone / WhatsApp (Optional)"}
+                    </label>
                     <input
                       type="tel"
                       value={formData.phone}
@@ -232,13 +265,17 @@ export function ContactFormClient() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-gray-700 dark:text-stone-300 block">Mensaje o Consulta Floral *</label>
+                    <label className="text-xs font-bold text-gray-700 dark:text-stone-300 block">
+                      {isEs ? "Mensaje o Consulta Floral *" : "Message or Floral Inquiry *"}
+                    </label>
                     <textarea
                       required
                       rows={5}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Escribe aquí tu consulta, idea para arreglo personalizado o fecha especial..."
+                      placeholder={isEs
+                        ? "Escribe aquí tu consulta, idea para arreglo personalizado o fecha especial..."
+                        : "Tell us about your inquiry, custom arrangement idea, or special date..."}
                       className="w-full p-3.5 border border-gray-200 dark:border-stone-700 rounded-2xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FF97A4] bg-gray-50/50 dark:bg-stone-900 text-stone-900 dark:text-white placeholder:dark:text-stone-500"
                     />
                   </div>
@@ -251,12 +288,12 @@ export function ContactFormClient() {
                     {loading ? (
                       <>
                         <Loader2 className="animate-spin" size={18} />
-                        <span>Enviando correo...</span>
+                        <span>{isEs ? "Enviando correo..." : "Sending message..."}</span>
                       </>
                     ) : (
                       <>
                         <Send size={18} />
-                        <span>Enviar Mensaje</span>
+                        <span>{isEs ? "Enviar Mensaje" : "Send Message"}</span>
                       </>
                     )}
                   </button>

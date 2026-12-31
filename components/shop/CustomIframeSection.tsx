@@ -8,7 +8,7 @@ interface CustomIframeSectionProps {
 }
 
 export function CustomIframeSection({
-  title = "Ubicación & Promociones Destacadas",
+  title = "Location & Featured Promotions",
   iframeHtml,
 }: CustomIframeSectionProps) {
   if (!iframeHtml || !iframeHtml.trim()) return null;

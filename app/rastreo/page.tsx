@@ -32,17 +32,16 @@ interface RastreoPedidoPageProps {
 
 export default function RastreoPedidoPage({ initialLocale }: RastreoPedidoPageProps = {}) {
   const pathname = usePathname();
-  const [lang, setLang] = useState<"es" | "en">(
-    initialLocale === "en" ? "en" : "es"
-  );
+  const isEsRoute = initialLocale === "es" || Boolean(pathname?.startsWith("/es"));
+  const [lang, setLang] = useState<"es" | "en">(isEsRoute ? "es" : "en");
 
   useEffect(() => {
     if (initialLocale === "en") {
       setLang("en");
-    } else if (initialLocale === "es") {
+    } else if (initialLocale === "es" || pathname?.startsWith("/es")) {
       setLang("es");
     } else {
-      setLang(getClientPreferredLanguage());
+      setLang("en");
     }
   }, [initialLocale, pathname]);
 

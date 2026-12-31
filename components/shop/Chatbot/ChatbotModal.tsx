@@ -366,8 +366,14 @@ export const ChatbotModal = () => {
           const hasLegacyNames = parsed.messages.some((m: Message) => 
             /sofia|flowers for you|gabriela/i.test(m.text || "")
           );
+          const firstMsg = parsed.messages[0];
+          const isLocaleMismatch =
+            !isAdmin &&
+            firstMsg?.id === "welcome-msg" &&
+            ((currentLocale === "en" && /¡Hola!|asesora floral/i.test(firstMsg.text || "")) ||
+              (currentLocale === "es" && /I'm \*\*Flor\*\*|floral advisor/i.test(firstMsg.text || "")));
 
-          if (!isExpired && !hasLegacyNames) {
+          if (!isExpired && !hasLegacyNames && !isLocaleMismatch) {
             setMessages(parsed.messages);
           } else {
             localStorage.removeItem(activeStorageKey);
@@ -379,7 +385,7 @@ export const ChatbotModal = () => {
     } finally {
       isHydratedRef.current = true;
     }
-  }, [activeStorageKey]);
+  }, [activeStorageKey, currentLocale, isAdmin]);
 
   // Guardar historial en localStorage ante cualquier cambio
   useEffect(() => {
@@ -652,7 +658,7 @@ export const ChatbotModal = () => {
               <div className="relative w-full h-full rounded-full overflow-hidden border border-[#D4AF37]/50 bg-[#163422] pointer-events-none">
                 <img
                   src="https://bonbonflowershouston.com/logo.png"
-                  alt="Flor Asesora"
+                  alt={currentLocale === "en" ? "Flor Floral Advisor" : "Flor Asesora"}
                   className="w-full h-full object-cover pointer-events-none select-none"
                   draggable={false}
                 />
@@ -682,7 +688,7 @@ export const ChatbotModal = () => {
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-[#D4AF37] shadow-sm relative bg-[#163422]">
                   <img
                     src="https://bonbonflowershouston.com/logo.png"
-                    alt="Flor - Asesora Bonbon Flowers"
+                    alt={currentLocale === "en" ? "Flor - Bonbon Flowers Advisor" : "Flor - Asesora Bonbon Flowers"}
                     className="w-full h-full object-cover pointer-events-none select-none"
                     draggable={false}
                   />
@@ -858,7 +864,7 @@ export const ChatbotModal = () => {
                                   type="button"
                                   onClick={() => handleAddToCartFromChat(prod)}
                                   disabled={isAdded}
-                                  aria-label={`Añadir ${prod.name} al carrito`}
+                                  aria-label={currentLocale === 'en' ? `Add ${prod.name} to cart` : `Añadir ${prod.name} al carrito`}
                                   className={`flex-shrink-0 px-2.5 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold flex items-center gap-1 transition-all shadow-xs ${
                                     isAdded
                                       ? 'bg-emerald-600 text-white cursor-default'

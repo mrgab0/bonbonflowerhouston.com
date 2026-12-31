@@ -153,47 +153,57 @@ export function SocialAndReviewsSection({
     {
       id: "post-buchon-100",
       image: "https://ik.imagekit.io/4ub2sqhjx/products/Screenshot_280_2OeW7r1QZa.png",
-      title: "Ramo Buchón 100 Rosas Rojas",
-      caption: "Un clásico eterno que roba el aliento ❤️ Ramo Buchón de 100 rosas de exportación con corona de pedrería y mariposas doradas 3D. Entrega el mismo día en Houston, TX 🌹✨ #bonbonflowers #houstonflorist #ramobuchon #floreshouston",
+      title: isSpanish ? "Ramo Buchón 100 Rosas Rojas" : "100 Red Roses Buchón Bouquet",
+      caption: isSpanish
+        ? "Un clásico eterno que roba el aliento ❤️ Ramo Buchón de 100 rosas de exportación con corona de pedrería y mariposas doradas 3D. Entrega el mismo día en Houston, TX 🌹✨ #bonbonflowers #houstonflorist #ramobuchon #floreshouston"
+        : "A timeless classic that takes their breath away ❤️ 100 export-grade red roses with rhinestone crown and 3D gold butterflies. Same-day delivery in Houston, TX 🌹✨ #bonbonflowers #houstonflorist #rosebouquet #houstonflowers",
       likes: 487,
       comments: 34,
-      date: "Hace 2 días",
+      date: isSpanish ? "Hace 2 días" : "2 days ago",
     },
     {
       id: "post-velvet-box",
       image: "https://ik.imagekit.io/4ub2sqhjx/products/Screenshot_282_cUXpPUEqd.png",
-      title: "Caja Velvet Noir Luxury",
-      caption: "Detalles que definen la elegancia moderna 🤍 Sombrerera de lujo con osito, rosas blush importadas y lazo de seda. Perfecta para aniversarios. #bonbonflowers #houstonluxury #flowerbox",
+      title: isSpanish ? "Caja Velvet Noir Luxury" : "Velvet Noir Luxury Box",
+      caption: isSpanish
+        ? "Detalles que definen la elegancia moderna 🤍 Sombrerera de lujo con osito, rosas blush importadas y lazo de seda. Perfecta para aniversarios. #bonbonflowers #houstonluxury #flowerbox"
+        : "Details that define modern elegance 🤍 Luxury hatbox with teddy bear, imported blush roses, and silk ribbon. Perfect for anniversaries. #bonbonflowers #houstonluxury #flowerbox",
       likes: 362,
       comments: 28,
-      date: "Hace 4 días",
+      date: isSpanish ? "Hace 4 días" : "4 days ago",
     },
     {
       id: "post-tulipanes-peonias",
       image: "https://ik.imagekit.io/4ub2sqhjx/products/Screenshot_330_o3LDIGwS_.png",
       title: "Queen’s Birthday Bouquet Deluxe",
-      caption: "Frescura y volumen directo a su puerta 👑 Rosas selectas en papel coreano de alta costura. Pide antes de la 1 PM para entrega hoy en Houston. #bonbonflowers #houstondelivery",
+      caption: isSpanish
+        ? "Frescura y volumen directo a su puerta 👑 Rosas selectas en papel coreano de alta costura. Pide antes de la 1 PM para entrega hoy en Houston. #bonbonflowers #houstondelivery"
+        : "Freshness and volume straight to their door 👑 Hand-selected roses wrapped in couture Korean paper. Order before 1 PM for same-day delivery in Houston. #bonbonflowers #houstondelivery",
       likes: 295,
       comments: 19,
-      date: "Hace 5 días",
+      date: isSpanish ? "Hace 5 días" : "5 days ago",
     },
     {
       id: "post-rosa-eterna",
       image: "https://ik.imagekit.io/4ub2sqhjx/products/Screenshot_348_LvvLdITtU.png",
       title: "Golden Bloom Bouquet",
-      caption: "Amor que dura por siempre ✨ Diseño floral con follaje aromático y toque dorado exclusivo. 100% natural. 💫 #bonbonflowers #houston",
+      caption: isSpanish
+        ? "Amor que dura por siempre ✨ Diseño floral con follaje aromático y toque dorado exclusivo. 100% natural. 💫 #bonbonflowers #houston"
+        : "Love that lasts forever ✨ Floral design with aromatic foliage and exclusive golden accents. 100% fresh and natural. 💫 #bonbonflowers #houston",
       likes: 418,
       comments: 39,
-      date: "Hace 1 semana",
+      date: isSpanish ? "Hace 1 semana" : "1 week ago",
     },
     {
       id: "post-girasoles-sunshine",
       image: "https://ik.imagekit.io/4ub2sqhjx/products/Screenshot_378_BlXSezTsB.png",
       title: "Pink & Sunshine Bouquet",
-      caption: "Para iluminar el día de esa persona especial 💛 Bouquet de rosas amarillas y rosas con acentos de opulencia y envoltura de lujo. ¡Sonrisas garantizadas! ☀️ #bonbonflowers #floreshouston",
+      caption: isSpanish
+        ? "Para iluminar el día de esa persona especial 💛 Bouquet de rosas amarillas y rosas con acentos de opulencia y envoltura de lujo. ¡Sonrisas garantizadas! ☀️ #bonbonflowers #floreshouston"
+        : "Brighten someone special's day 💛 Yellow and pink rose bouquet with opulent accents and luxury wrapping. Smiles guaranteed! ☀️ #bonbonflowers #houstonflowers",
       likes: 341,
       comments: 22,
-      date: "Hace 1 semana",
+      date: isSpanish ? "Hace 1 semana" : "1 week ago",
     },
   ];
 
@@ -391,7 +401,7 @@ export function SocialAndReviewsSection({
                         target="_blank"
                         rel="noopener noreferrer"
                         className="block relative aspect-[4/3] sm:aspect-video w-full overflow-hidden bg-gray-100 dark:bg-gray-800 cursor-pointer"
-                        title="Ver esta publicación real en Instagram @bonbonflowers__"
+                        title={isSpanish ? "Ver esta publicación real en Instagram @bonbonflowers__" : "View this post on Instagram @bonbonflowers__"}
                       >
                         <img
                           src={instagramPosts[currentSlide].image}
@@ -448,7 +458,7 @@ export function SocialAndReviewsSection({
                           handlePrevSlide();
                         }}
                         className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-900/90 hover:bg-white dark:hover:bg-gray-900 text-gray-800 dark:text-white p-2 rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all z-20 cursor-pointer"
-                        aria-label="Anterior publicación"
+                        aria-label={isSpanish ? "Anterior publicación" : "Previous post"}
                       >
                         <ChevronLeft size={18} />
                       </button>
@@ -461,7 +471,7 @@ export function SocialAndReviewsSection({
                           handleNextSlide();
                         }}
                         className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-900/90 hover:bg-white dark:hover:bg-gray-900 text-gray-800 dark:text-white p-2 rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all z-20 cursor-pointer"
-                        aria-label="Siguiente publicación"
+                        aria-label={isSpanish ? "Siguiente publicación" : "Next post"}
                       >
                         <ChevronRight size={18} />
                       </button>
@@ -474,7 +484,7 @@ export function SocialAndReviewsSection({
                           key={idx}
                           type="button"
                           onClick={() => setCurrentSlide(idx)}
-                          aria-label={`Ir al post ${idx + 1}`}
+                          aria-label={isSpanish ? `Ir al post ${idx + 1}` : `Go to post ${idx + 1}`}
                           className={`h-2 rounded-full transition-all ${
                             currentSlide === idx ? "w-6 bg-[#FF97A4]" : "w-2 bg-gray-200 dark:bg-gray-800"
                           }`}
@@ -494,7 +504,7 @@ export function SocialAndReviewsSection({
                   className="w-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 text-white font-extrabold text-xs py-3.5 px-4 rounded-2xl shadow-lg shadow-pink-500/20 hover:opacity-95 transition-all flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <Instagram size={16} />
-                  <span>Ver todas las publicaciones en Instagram</span>
+                  <span>{isSpanish ? "Ver todas las publicaciones en Instagram" : "View All Posts on Instagram"}</span>
                   <ExternalLink size={14} />
                 </a>
               </div>

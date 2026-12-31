@@ -11,7 +11,7 @@ interface HoustonDeliveryBannerProps {
 
 export function HoustonDeliveryBanner({
   phone = "(346) 739-2730",
-  whatsappUrl = "https://wa.me/13467392730?text=Hola!%20Quisiera%20pedir%20flores%20en%20Houston.",
+  whatsappUrl = "https://wa.me/13467392730?text=Hello!%20I%20would%20like%20to%20order%20flowers%20in%20Houston.",
 }: HoustonDeliveryBannerProps) {
   const pathname = usePathname();
   const isSpanish = pathname?.startsWith("/es");

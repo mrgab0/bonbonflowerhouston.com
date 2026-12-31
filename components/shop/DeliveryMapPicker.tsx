@@ -558,7 +558,7 @@ export function DeliveryMapPicker({
           const res = await fetch(revUrl);
           const data = await res.json();
 
-          let gpsAddr = `Ubicación GPS (${userLat.toFixed(4)}, ${userLng.toFixed(4)})`;
+          let gpsAddr = `GPS Location (${userLat.toFixed(4)}, ${userLng.toFixed(4)})`;
           if (data && data.features && data.features.length > 0) {
             gpsAddr = data.features[0].place_name;
           }
@@ -577,7 +577,7 @@ export function DeliveryMapPicker({
           setGeocodedSuccess(true);
           updateParentLocation(gpsAddr, userLat, userLng, miles);
         } catch {
-          const fallback = `Ubicación GPS (${userLat.toFixed(4)}, ${userLng.toFixed(4)})`;
+          const fallback = `GPS Location (${userLat.toFixed(4)}, ${userLng.toFixed(4)})`;
           setAddressInput(fallback);
           const miles = calculateHaversineMiles(storeLat, storeLng, userLat, userLng);
           updateParentLocation(fallback, userLat, userLng, miles);
@@ -587,7 +587,7 @@ export function DeliveryMapPicker({
       },
       () => {
         setSearching(false);
-        setErrorMsg("No se pudo obtener el GPS. Puedes escribir la dirección o mover el marcador rosa en el mapa.");
+        setErrorMsg("Could not retrieve GPS location. Please type your address or move the pink pin on the map.");
       },
       { timeout: 10000, enableHighAccuracy: true }
     );
