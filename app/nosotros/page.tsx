@@ -6,8 +6,8 @@ import { SITE_URL } from "@/lib/seo-utils";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Nosotros & Blog Floral | Bonbon Flowers Houston",
-  description: "Conoce la historia de Bonbon Flowers Houston en Houston, TX. Arreglos florales de lujo, ramos buchones y guías de cuidado de flores.",
+  title: "About Us & Floral Blog | Bonbon Flowers Houston",
+  description: "Discover the story of Bonbon Flowers Houston in Houston, TX. Luxury floral arrangements, rose bouquets, and flower care guides.",
   alternates: {
     canonical: `${SITE_URL}/nosotros`,
     languages: {
@@ -17,15 +17,15 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Nosotros & Blog Floral | Bonbon Flowers Houston",
-    description: "Boutique floral de lujo en Houston, Texas. Descubre nuestra historia y blog floral.",
+    title: "About Us & Floral Blog | Bonbon Flowers Houston",
+    description: "Luxury floral boutique in Houston, Texas. Discover our story and floral blog.",
     url: `${SITE_URL}/nosotros`,
     images: ["https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=1200"]
   }
 };
 
 export default async function NosotrosPage() {
-  const { data: posts } = await getPosts({ publishedOnly: true, language: "es" });
+  const { data: posts } = await getPosts({ publishedOnly: true, language: "en" });
 
-  return <NosotrosClient initialPosts={posts || []} locale="es" />;
+  return <NosotrosClient initialPosts={posts || []} locale="en" />;
 }

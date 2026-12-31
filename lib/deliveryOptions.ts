@@ -102,17 +102,49 @@ const DELIVERY_BY_ID: Record<string, DeliveryOption> = Object.fromEntries(
   DEFAULT_DELIVERY_OPTIONS.map((opt) => [opt.id, opt])
 );
 
+const DELIVERY_BY_ICON: Record<string, DeliveryOption> = Object.fromEntries(
+  DEFAULT_DELIVERY_OPTIONS.map((opt) => [opt.iconName.toLowerCase(), opt])
+);
+
+function findEnglishDeliveryTemplate(option: DeliveryOption): DeliveryOption | undefined {
+  if (option?.id && DELIVERY_BY_ID[option.id]) {
+    return DELIVERY_BY_ID[option.id];
+  }
+  const iconKey = (option?.iconName || "").trim().toLowerCase();
+  if (iconKey && DELIVERY_BY_ICON[iconKey]) {
+    return DELIVERY_BY_ICON[iconKey];
+  }
+  const title = (option?.title || "").toLowerCase();
+  if (/retiro|pickup|tienda|boutique/.test(title)) return DELIVERY_BY_ID.pickup;
+  if (/nocturn|night|sorpresa/.test(title)) return DELIVERY_BY_ID.night_surprise;
+  if (/mañana|morning/.test(title)) return DELIVERY_BY_ID.scheduled_morning;
+  if (/tarde|afternoon/.test(title)) return DELIVERY_BY_ID.scheduled_afternoon;
+  if (/estándar|estandar|standard/.test(title)) return DELIVERY_BY_ID.standard_3h;
+  if (/vip|30/.test(title)) return DELIVERY_BY_ID.vip_30min;
+  if (/express|priorit|1\s*hora|rocket/.test(title)) return DELIVERY_BY_ID.express_60min;
+  return undefined;
+}
+
 /**
  * Normaliza opciones de envío provenientes de MongoDB al inglés para rutas por defecto.
+ * Soporta documentos de MongoDB sin campo `id`, usando `iconName` o título como respaldo.
  */
 export function localizeDeliveryOptionEn(option: DeliveryOption): DeliveryOption {
-  const match = option?.id ? DELIVERY_BY_ID[option.id] : undefined;
-  if (!match) return option;
+  const match = findEnglishDeliveryTemplate(option);
+  const rawTime = (option?.estimatedTimeLabel || "").trim();
+  const hasEnglishDistance = /\b(up to|more than|less than|miles|milles)\b/i.test(rawTime);
+  const cleanedTime = hasEnglishDistance
+    ? rawTime.replace(/\bmilles\b/gi, "miles")
+    : match?.estimatedTimeLabel || rawTime;
+
+  if (!match) {
+    return { ...option, estimatedTimeLabel: cleanedTime };
+  }
   return {
     ...option,
     title: match.title,
     description: match.description,
-    estimatedTimeLabel: match.estimatedTimeLabel,
+    estimatedTimeLabel: cleanedTime,
     badge: match.badge,
   };
 }

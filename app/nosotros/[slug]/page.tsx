@@ -15,8 +15,8 @@ export async function generateMetadata({
 
   if (!res.success || !res.data) {
     return {
-      title: "Artículo no encontrado | Bonbon Flowers Houston",
-      description: "El artículo solicitado no fue encontrado en Bonbon Flowers."
+      title: "Article Not Found | Bonbon Flowers Houston",
+      description: "The requested article was not found on Bonbon Flowers Houston."
     };
   }
 
@@ -47,5 +47,5 @@ export default async function BlogPostPage({
     notFound();
   }
 
-  return <BlogPostDetail post={res.data} locale="es" />;
+  return <BlogPostDetail post={res.data} locale="en" />;
 }

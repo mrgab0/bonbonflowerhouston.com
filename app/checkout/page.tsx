@@ -154,7 +154,7 @@ function CheckoutContent() {
             restoreCart(cart.items);
           }
           setRecoveredCartBanner(
-            `🌸 ¡Bienvenido de nuevo${cart.customerName ? `, ${cart.customerName}` : ""}! Hemos recuperado tu carrito para que continúes tu orden con total comodidad.`
+            `🌸 Welcome back${cart.customerName ? `, ${cart.customerName}` : ""}! We restored your cart so you can complete your order easily.`
           );
         }
       } catch (err) {

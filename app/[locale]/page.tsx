@@ -137,7 +137,13 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
             : "What Our Houston Customers Say ⭐⭐⭐⭐⭐"
         }
         ratingScore={siteConfig?.reviewsRatingScore}
-        countText={siteConfig?.reviewsCountText}
+        countText={
+          isEs
+            ? siteConfig?.reviewsCountText
+            : siteConfig?.reviewsCountText && !/opiniones|verificadas/i.test(siteConfig.reviewsCountText)
+              ? siteConfig.reviewsCountText
+              : "+180 Verified Reviews"
+        }
         trustpilotWidgetHtml={siteConfig?.trustpilotWidgetHtml}
         enableSocialFeed={siteConfig?.enableSocialFeed !== false}
         socialTitle={
