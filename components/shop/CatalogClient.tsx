@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import { WhatsAppButton } from "@/components/shop/WhatsAppButton";
 import { normalizeAddon } from "@/lib/utils/addonCategories";
 import { matchesCatalogSearch } from "@/lib/utils/searchHelper";
+import { translateFloralSentence } from "@/lib/utils/productTranslator";
 
 interface CatalogClientProps {
   initialProducts: any[];
@@ -79,7 +80,9 @@ export function CatalogClient({
     const productsFormatted = (initialProducts || []).map((p) => ({
       ...p,
       itemType: "product",
-      displayCategory: p.category || "Flores",
+      displayCategory: isSpanish
+        ? p.category || "Flores"
+        : translateFloralSentence(p.category || "Flores", false),
     }));
 
     const addonsFormatted = (initialAddons || []).map((raw) => {
@@ -88,12 +91,14 @@ export function CatalogClient({
         ...a,
         itemType: "addon",
         images: [a.image || "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=80&w=600"],
-        displayCategory: a.category ? `Adicional: ${a.category}` : "Adicionales",
+        displayCategory: isSpanish
+          ? a.category ? `Adicional: ${a.category}` : "Adicionales"
+          : a.category ? `Add-on: ${translateFloralSentence(a.category, false)}` : "Add-ons",
       };
     });
 
     return [...productsFormatted, ...addonsFormatted];
-  }, [initialProducts, initialAddons]);
+  }, [initialProducts, initialAddons, isSpanish]);
 
   // Extraer categorías únicas
   const categories = useMemo(() => {
@@ -369,7 +374,7 @@ export function CatalogClient({
 
                         <div>
                           <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider block">
-                            {item.category || t('addonBadge')}
+                            {item.category ? (isSpanish ? item.category : translateFloralSentence(item.category, false)) : t('addonBadge')}
                           </span>
                           <h3 className="font-bold text-lg text-[#1A1C1C] dark:text-white line-clamp-1 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
                             {item.name}

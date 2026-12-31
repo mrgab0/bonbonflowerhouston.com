@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ProductCard } from "@/components/shop/ProductCard/ProductCard";
 import { Sparkles, ArrowRight } from "lucide-react";
+import { translateFloralSentence } from "@/lib/utils/productTranslator";
 
 interface HomeProductShowcaseProps {
   products: any[];
@@ -88,7 +89,7 @@ export function HomeProductShowcase({ products }: HomeProductShowcaseProps) {
                     : "bg-stone-100 hover:bg-stone-200 text-stone-700 dark:bg-[#141A16] dark:text-stone-300 dark:hover:bg-[#1E2620] border border-stone-200/80 dark:border-white/10"
                 }`}
               >
-                {cat}
+                {isSpanish ? cat : translateFloralSentence(cat, false)}
               </button>
             );
           })}

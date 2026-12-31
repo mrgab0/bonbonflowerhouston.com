@@ -217,7 +217,7 @@ export const ProductDetail = ({ product }: { product: any }) => {
                 {/* Insignia o Categoría Flotante */}
                 <div className="absolute top-4 left-4 flex gap-2">
                   <span className="bg-[#1A1C1C] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
-                    {product.category}
+                    {isSpanish ? product.category : translateFloralSentence(product.category || "", false)}
                   </span>
                   {product.badge && (
                     <span className="bg-[#163422] text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-md border border-[#D4AF37]">
@@ -435,7 +435,7 @@ export const ProductDetail = ({ product }: { product: any }) => {
                     </div>
                     <div>
                       <span className="text-gray-400 block text-[10px] uppercase font-bold">{isSpanish ? "Presentación" : "Presentation"}</span>
-                      <span className="font-bold text-gray-800 dark:text-white capitalize">{product.bouquetType ? (isSpanish ? product.bouquetType : translateFeatureLabel(product.bouquetType)) : (isSpanish ? "Ramo de Alta Costura" : "Haute Couture Bouquet")}</span>
+                      <span className="font-bold text-gray-800 dark:text-white capitalize">{product.bouquetType ? (isSpanish ? product.bouquetType : translateFeatureLabel(product.bouquetType, false)) : (isSpanish ? "Ramo de Alta Costura" : "Haute Couture Bouquet")}</span>
                     </div>
                   </div>
 
@@ -470,7 +470,7 @@ export const ProductDetail = ({ product }: { product: any }) => {
                       <div key={index} className="flex items-center gap-2 text-xs bg-white dark:bg-[#1A221D] p-2.5 rounded-xl border border-gray-100 dark:border-white/10">
                         <CheckCircle2 size={16} className="text-[#E6C98B] flex-shrink-0" />
                         <span className="font-medium text-gray-700 dark:text-stone-200">
-                          <strong className="text-gray-900 dark:text-white">{isSpanish ? feature.label : translateFeatureLabel(feature.label)}:</strong> {isSpanish ? feature.value : translateFloralSentence(feature.value)}
+                          <strong className="text-gray-900 dark:text-white">{isSpanish ? feature.label : translateFeatureLabel(feature.label, false)}:</strong> {isSpanish ? feature.value : translateFloralSentence(feature.value, false)}
                         </span>
                       </div>
                     ))}

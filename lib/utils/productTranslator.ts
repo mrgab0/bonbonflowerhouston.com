@@ -21,6 +21,10 @@ const EXACT_PHRASE_TRANSLATIONS: Record<string, string> = {
   "bouquets monumentales y cajas couture": "Monumental bouquets and couture boxes",
 
   // Empaques y Presentaciones
+  "rosas de invernadero": "Greenhouse Roses",
+  "caja deluxe de regalo": "Deluxe Gift Box",
+  "deluxe de regalo": "Deluxe Gift Box",
+  "caja deluxe": "Deluxe Box",
   "caja cilíndrica de lujo con lazo de satén": "Luxury hatbox with satin ribbon",
   "caja cilíndrica de lujo": "Luxury hatbox",
   "caja de terciopelo couture": "Couture velvet box",
@@ -29,8 +33,19 @@ const EXACT_PHRASE_TRANSLATIONS: Record<string, string> = {
   "ramo de alta costura": "Haute couture bouquet",
   "base de cerámica importada": "Imported ceramic base",
   "florero de vidrio soplado": "Hand-blown glass vase",
+  "globos con helio": "Helium Balloons",
+  "globo con helio": "Helium Balloon",
+  "ramos de rosas": "Rose Bouquets",
+  "caja de rosas": "Rose Box",
+  "peluches": "Plush Toys",
+  "adicionales": "Add-ons",
+  "flores": "Flowers",
 
   // Cuidados y Extras
+  "tarjeta de dedicatoria gratis": "Complimentary Gift Card",
+  "tarjeta personalizada": "Personalized Gift Card",
+  "7 a 10 días": "7 to 10 days",
+  "7 a 10 dias": "7 to 10 days",
   "tarjeta caligrafiada con dedicatoria personalizada": "Handwritten gift card with custom message",
   "tarjeta de regalo personalizada incluida": "Complimentary custom gift card included",
   "sobre lacrado con dedicatoria de lujo": "Sealed envelope with luxury dedication",
@@ -59,6 +74,10 @@ const WORD_REPLACEMENTS: [RegExp, string][] = [
   [/\brosas\s+blancas\b/gi, "white roses"],
   [/\brosas\s+amarillas\b/gi, "yellow roses"],
   [/\brosas\s+toffee\b/gi, "toffee roses"],
+  [/\bde\s+invernadero\b/gi, "greenhouse"],
+  [/\bde\s+regalo\b/gi, "gift"],
+  [/\bcon\s+helio\b/gi, "with helium"],
+  [/\bcaja\s+deluxe\b/gi, "Deluxe Box"],
   [/\bmariposas\s+doradas\b/gi, "gold butterflies"],
   [/\bmariposas\b/gi, "butterflies"],
   [/\blistón\s+personalizado\b/gi, "custom ribbon"],
@@ -91,6 +110,17 @@ const WORD_REPLACEMENTS: [RegExp, string][] = [
 ];
 
 const FEATURE_LABEL_TRANSLATIONS: Record<string, string> = {
+  "flor principal": "Main Flower",
+  "empaque": "Packaging",
+  "envoltura": "Wrapping",
+  "tipo de flor": "Flower Type",
+  "tipo de arreglo": "Arrangement Type",
+  "tipo": "Type",
+  "base": "Base",
+  "tarjeta": "Card",
+  "follaje": "Foliage",
+  "cantidad": "Quantity",
+  "color": "Color",
   "duración": "Longevity",
   "duracion": "Longevity",
   "origen": "Origin",
@@ -113,6 +143,10 @@ const FEATURE_LABEL_TRANSLATIONS: Record<string, string> = {
   "cono": "Cone Bouquet",
   "florero": "Vase Arrangement",
   "calidad": "Quality",
+  "premium": "Premium",
+  "globos con helio": "Helium Balloons",
+  "adicionales": "Add-ons",
+  "flores": "Flowers",
 };
 
 /**

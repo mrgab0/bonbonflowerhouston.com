@@ -6,6 +6,7 @@ import React from 'react';
 import { useCart } from "@/components/shop/Cart/CartContext";
 import { useTranslations } from "next-intl";
 import { ShoppingBag, Sparkles } from "lucide-react";
+import { translateFloralSentence } from "@/lib/utils/productTranslator";
 
 interface ProductCardProps {
   id: string;
@@ -72,7 +73,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {optimizedSecondaryImage && (
             <img
               src={optimizedSecondaryImage}
-              alt={`${name} - alternativa`}
+              alt={`${name} - ${isSpanish ? "alternativa" : "alternate"}`}
               loading="lazy"
               decoding="async"
               draggable={false}
@@ -85,7 +86,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Badge Flotante estilo Categoría */}
           <div className="absolute top-3 left-3 z-10 pointer-events-none">
             <span className="bg-white/95 dark:bg-stone-900/95 backdrop-blur-xs text-[#163422] dark:text-[#E6C98B] text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider border border-stone-300 dark:border-[#C5A059]/30 shadow-md max-w-[130px] sm:max-w-[150px] truncate block">
-              {category}
+              {isSpanish ? category : translateFloralSentence(category || "", false)}
             </span>
           </div>
 
